@@ -1,61 +1,148 @@
 # Retrieval for knowledge-grounded banking agents
 
-Code and experimental records for *Where Do the Gains Come From? Design and Ablation Study of a Retrieval Harness for Knowledge-Grounded Banking Agents*.
+Code, saved conversations and analysis for *Where Do the Gains Come From? Design and Ablation Study of a Retrieval Harness for Knowledge-Grounded Banking Agents*.
 
-## Reproduce the paper from saved conversations
+| Goal | Start here | Expected output |
+|---|---|---|
+| Run the agents on the banking tasks and obtain new scores | [Rerun the experiments](#rerun-the-experiments) | New conversations and evaluator rewards in `runs/`. Live trials use paid model APIs. |
+| Check the numbers in the paper using the original runs | [Reproduce the reported results](#reproduce-the-reported-results) | The published statistics and five figure-data files. This runs offline with Python 3.12. |
 
-From the repository root, use Python 3.12. The analysis uses the standard library and runs offline.
+## Rerun the experiments
 
-```bash
-TZ=UTC python3 paper/analysis/paper_numbers.py > /dev/null
-```
+### Install the benchmark and check the setup
 
-The script writes `paper/analysis/numbers.json` and the five plot data files in `paper/figures/data/`. These outputs are also included for comparison. `pass_k` contains the success rates, `coverage_differences` contains the paired document coverage intervals, and `failure_stages` contains the failure table. The action diagnostics decode nested JSON arguments. Task success uses the original benchmark rewards.
-
-| Published comparison | Experiment directory in `results/` | Single-trial success | Tasks solved four times |
-|---|---|---:|---:|
-| Official agent (B) | `official` | 38.4% | 9/67 |
-| Formatting control (F) | `method_no_retrieval` | 45.1% | 14/67 |
-| Proposed harness (M) | `method` | 48.5% | 20/67 |
-
-Each of the eight configurations has the same 67 tasks and four paired trials. The official archive also contains a fifth trial. The full-domain baseline is a separate summary of 97 tasks and three trials, with the first three official trials overlapping the paired data. To check its 128 successes in 291 conversations:
+Start from the directory where you want to keep the two repositories. The commands below use Bash or Zsh and Python 3.12.
 
 ```bash
-python3 -c "import csv; rows=list(csv.DictReader(open('paper/analysis/full_domain_baseline/scores.csv'))); print(sum(int(r['reward']) for r in rows), len(rows))"
-```
-
-## Inspect the retrieval comparison
-
-The saved runs contain benchmark rewards, task definitions, conversation messages and, for harness runs, internal tool events. To reduce archive size, the duplicate provider response envelope (the message-level `raw_data` field) was removed. Model replies, tool calls, returned tool values, seeds and evaluator records are preserved. `results/delivery.csv` records counts per task and trial. The analysis independently extracts document IDs from the saved conversations and events. `results/scoped-search.csv` contains the query-level hybrid and lexical hit counts. To recreate the latter from the logged hybrid results, use the 698 original documents from the benchmark checkout below:
-
-```bash
-TZ=UTC python3 paper/analysis/replay_search.py ../tau2-bench/data/tau2/domains/banking_knowledge/documents /tmp/scoped-search.csv
-cmp /tmp/scoped-search.csv results/scoped-search.csv
-```
-
-The replay compares identical queries, product scopes and retrieval depths. It includes the 848 searches with usable parameters and logged results. The aggregate required-document recall is 16.55% for hybrid ranking and 16.78% for lexical ranking.
-
-## Run an agent
-
-`harness/` contains the released agent, model-facing instructions, retrieval code, formatting rules, execution controls, rule-table builders and document embeddings. `data/test_task_ids.txt` fixes the evaluation set. Install the benchmark alongside this repository in a Python 3.12 environment:
-
-```bash
-git clone https://github.com/sierra-research/tau2-bench.git ../tau2-bench
-git -C ../tau2-bench checkout fc0055dc4e0a316c3f83133267fbd6faaa770992
+git clone https://github.com/skyexry/bank-policy-lab.git
+cd bank-policy-lab
+git clone --branch v1.0.1 --depth 1 https://github.com/sierra-research/tau2-bench.git ../tau2-bench
+git -C ../tau2-bench rev-parse HEAD
+python3.12 -m venv .venv
+source .venv/bin/activate
 python -m pip install -e ../tau2-bench -r requirements.txt
 export TAU2_DATA_DIR="$(cd ../tau2-bench/data && pwd)"
 ```
 
-Live trials use paid APIs. Set `DEEPSEEK_API_KEY` for the agent and `OPENAI_API_KEY` for the customer simulator and query embeddings. From the repository root:
+The expected benchmark commit is `fc0055dc4e0a316c3f83133267fbd6faaa770992`. Run the remaining commands from the root of `bank-policy-lab`. These setup checks load the CLI, the task list and the saved document vectors without starting a conversation:
 
 ```bash
-scripts/run_arm.sh method hygiene,recall,nav,reply
+python harness/run.py run --help
+python - <<'PY'
+import os
+from pathlib import Path
+from harness.kb import KB
+
+domain = Path(os.environ["TAU2_DATA_DIR"]) / "tau2/domains/banking_knowledge"
+tasks = Path("data/test_task_ids.txt").read_text().split()
+kb = KB(str(domain / "documents"), "harness/data/kb_vectors_te3l.npz")
+assert len(tasks) == len(set(tasks)) == 67
+assert all((domain / "tasks" / f"{task}.json").is_file() for task in tasks)
+assert len(kb.ids) == 698
+print("Found all 67 evaluation tasks and matched vectors to 698 documents.")
+PY
 ```
 
-`scripts/run_all.sh` lists the exact switches for all eight configurations. It can also launch all eight. New live results go to `runs/`. The released runner uses DeepSeek Flash at maximum reasoning effort, GPT-5.2 at low effort, the official BM25 and grep tools, seed 300 and a 200-step limit. The archived full-domain baseline configuration is in `paper/analysis/full_domain_baseline/config.json`.
+### Run the paired evaluation
 
-## Interpreting the runs
+For live trials, set `DEEPSEEK_API_KEY` and `OPENAI_API_KEY` in the active shell. DeepSeek Flash acts as the agent with maximum reasoning effort. GPT-5.2 simulates the customer with low reasoning effort. Retrieval uses the supplied document vectors and requests new query vectors from OpenAI. The runner sets the banking domain, official BM25 and grep tools, seed 300 and a 200-step limit.
 
-The formatting control ran on December 12 with the released harness. The proposed harness and execution-control configurations ran on December 8–9 using an earlier implementation. The saved logs are the record used to reproduce the paper's numerical results. A new live run exercises the released implementation and may give different conversations and scores. The analysis pairs internal events with the final conversations. It records extra event groups and embedding fallbacks in the diagnostics. A retention-credit supplement informed by task 048 affects only the argument-rule configuration.
+To reproduce the three main comparisons, run the following commands. Each uses the same 67 task IDs and runs four trials per task. The last argument is the concurrency limit.
 
-The official agent and banking environment come from Sierra Research. The project's comparisons evaluate the two retrieval paths jointly and test formatting and execution controls with the configurations listed above.
+```bash
+scripts/run_arm.sh official official 4 24
+scripts/run_arm.sh method_no_retrieval hygiene,reply 4 24
+scripts/run_arm.sh method hygiene,recall,nav,reply 4 24
+```
+
+For the complete eight-configuration study, the following single command includes those three configurations and the five ablations. The [experiment launcher](scripts/run_all.sh) lists the component switches for each configuration. A repeated launch with the same settings and output directory resumes completed simulations.
+
+```bash
+scripts/run_all.sh 4 24
+```
+
+The evaluator writes the conversations and rewards to `runs/<configuration>/results.json`. Each folder also has a launcher log and a run log. Harness configurations record component events in `events.jsonl`. To score a completed four-trial run, use the directory name of the configuration as the argument below:
+
+```bash
+python - method <<'PY'
+import json
+import sys
+from pathlib import Path
+
+arm = sys.argv[1]
+tasks = Path("data/test_task_ids.txt").read_text().split()
+sims = json.loads((Path("runs") / arm / "results.json").read_text())["simulations"]
+scores = {(s["task_id"], s["trial"]): s["reward_info"]["reward"] for s in sims}
+expected = {(task, trial) for task in tasks for trial in range(4)}
+assert len(sims) == len(scores) and scores.keys() == expected, "Expected 67 tasks × 4 trials"
+assert all(reward in (0, 1) for reward in scores.values())
+always = sum(all(scores[task, trial] for trial in range(4)) for task in tasks)
+print(f"{arm}: pass¹ {sum(scores.values()) / len(scores):.1%}, pass⁴ {always / len(tasks):.1%}")
+PY
+```
+
+The published formatting control ran on December 12 with the released harness. The proposed harness and execution-control configurations ran on December 8–9 with an earlier implementation. Fresh trials exercise the released code and depend on the providers' current models and sampled responses. Use the archived conversations below for exact numerical comparisons.
+
+### Run the separate 97-task baseline
+
+The paper also reports the official agent on the entire banking domain, with three trials and concurrency five. To run that experiment with its archived settings, use the same environment and API keys:
+
+```bash
+python - <<'PY'
+import json
+from pathlib import Path
+from tau2.run import TextRunConfig, run_domain
+
+settings = json.loads(Path("paper/analysis/full_domain_baseline/config.json").read_text())
+settings["save_to"] = str(Path("runs/official_97").resolve())
+run_domain(TextRunConfig(**settings))
+PY
+```
+
+This writes `runs/official_97/results.json`. The 97-task score and the 67-task score refer to different evaluation sets. The first three official trials on the 67 tasks overlap with the full-domain run.
+
+## Reproduce the reported results
+
+From a clean checkout of this repository, run the following with Python 3.12. This analysis reads the supplied data using the Python standard library. It needs neither a benchmark installation nor API keys.
+
+```bash
+TZ=UTC python3.12 paper/analysis/paper_numbers.py > /dev/null
+git diff --exit-code HEAD -- paper/analysis/numbers.json paper/figures/data/
+```
+
+The first command regenerates the summary JSON and five plot-data files. The second compares them with the published copies. An empty diff and exit code 0 mean that all six files match.
+
+| Configuration | Saved runs under `results/` | Single-trial success (pass¹) | Tasks solved in all four trials (pass⁴) | Required-document coverage |
+|---|---|---:|---:|---:|
+| Official agent (B) | `official/` | 38.4% | 9/67 (13.4%) | 77.1% |
+| Formatting control (F) | `method_no_retrieval/` | 45.1% | 14/67 (20.9%) | 78.1% |
+| Proposed harness (M) | `method/` | 48.5% | 20/67 (29.9%) | 91.7% |
+
+- **Task success.** The analysis reads the evaluator rewards from each configuration's `results.json.xz` and pairs trials 0–3 by task. The official archive includes a fifth trial, which is excluded from the paired comparison. See `pass_k` in `paper/analysis/numbers.json`.
+- **Document delivery and failure analysis.** The script recovers deliveries from conversations and harness event logs and compares them with `results/delivery.csv`. The JSON fields `delivery`, `coverage_differences` and `failure_stages` give the coverage counts, paired intervals and failure table. Action comparisons decode nested JSON arguments. The archive retains messages, tool calls, returned values, seeds and rewards. Duplicate provider-response envelopes were removed to reduce its size.
+- **Full-domain baseline.** The repository includes the configuration and per-trial scores for all 97 tasks. To verify the reported 43.99% from those scores:
+
+```bash
+python3.12 - <<'PY'
+import csv
+from pathlib import Path
+
+with Path("paper/analysis/full_domain_baseline/scores.csv").open() as f:
+    rows = list(csv.DictReader(f))
+wins = sum(int(row["reward"]) for row in rows)
+print(f"{wins}/{len(rows)} = {wins / len(rows):.2%}")
+PY
+```
+
+Expected output: `128/291 = 43.99%`.
+
+### Replay the product-scoped search comparison
+
+The main analysis reads the supplied `results/scoped-search.csv`. To independently rebuild that input, use the 698 documents from the benchmark checkout above. This replay runs offline and reuses the logged hybrid results while recomputing lexical rankings for the same query, product scope and requested result count.
+
+```bash
+TZ=UTC python3.12 paper/analysis/replay_search.py ../tau2-bench/data/tau2/domains/banking_knowledge/documents /tmp/bank-policy-scoped-search.csv
+cmp /tmp/bank-policy-scoped-search.csv results/scoped-search.csv
+```
+
+A matching CSV contains 848 replayable searches. Mean required-document recall per search was 16.55% for hybrid ranking and 16.78% for lexical ranking. The task-level experiment switches automatic recall and product navigation together. A retention-credit supplement informed by task 048 affects only the argument-rule configuration.
