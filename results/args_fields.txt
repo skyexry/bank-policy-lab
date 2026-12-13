@@ -1,0 +1,109 @@
+paired cells (task, trial) finished in both arms: 268
+
+covered by the args rule table: fixed 47, broken 34, both right 1921, both wrong 119, write missing in full 87, write missing in args 32, write missing in both 116
+  fixed (full wrong -> args right):
+    task_026 trial 2  update_transaction_rewards_3847.new_rewards_earned: full '1499 points'  args '1500 points'  gold '1500 points'
+    task_026 trial 3  update_transaction_rewards_3847.new_rewards_earned: full '1499 points'  args '1500 points'  gold '1500 points'
+    task_040 trial 3  file_credit_card_transaction_dispute_4829.eligible_for_provisional_credit: full True  args False  gold False
+    task_040 trial 3  file_credit_card_transaction_dispute_4829.eligible_for_provisional_credit: full True  args False  gold False
+    task_041 trial 3  file_credit_card_transaction_dispute_4829.partial_refund_amount: full None  args 69.99  gold 69.99
+    task_041 trial 3  file_credit_card_transaction_dispute_4829.resolution_requested: full 'full_refund'  args 'partial_refund'  gold 'partial_refund'
+    task_056 trial 0  transfer_funds_between_bank_accounts_7291.amount: full 2500  args 3200.0  gold 3200
+    task_056 trial 2  open_bank_account_4821.account_class: full 'Lime Green'  args 'Cobalt Blue'  gold 'Cobalt Blue'
+    task_056 trial 3  transfer_funds_between_bank_accounts_7291.amount: full 5000.0  args 3200.0  gold 3200
+    task_062 trial 0  transfer_funds_between_bank_accounts_7291.destination_account_id: full '61b2c3d4e5f6a789'  args '354e3d677cba2b12'  gold '354e3d677cba2b12'
+    task_062 trial 0  transfer_funds_between_bank_accounts_7291.source_account_id: full '61b2c3d4e5f6a789'  args '61a8b7c6d5e4f321'  gold '61a8b7c6d5e4f321'
+    task_062 trial 0  transfer_funds_between_bank_accounts_7291.source_account_id: full '61b2c3d4e5f6a789'  args '61a8b7c6d5e4f321'  gold '61a8b7c6d5e4f321'
+    task_067 trial 2  open_bank_account_4821.account_class: full 'Blue Account'  args 'Purple Account'  gold 'Purple Account'
+    task_067 trial 2  open_bank_account_4821.account_class: full 'Platinum Account'  args 'Platinum Plus Account'  gold 'Platinum Plus Account'
+    task_070 trial 2  open_bank_account_4821.account_class: full 'Hunter Green'  args 'Sky Blue'  gold 'Sky Blue'
+    task_070 trial 3  open_bank_account_4821.account_class: full 'Hunter Green'  args 'Sky Blue'  gold 'Sky Blue'
+    task_075 trial 0  open_bank_account_4821.account_class: full 'Purple Account'  args 'Green Fee-Free Account'  gold 'Green Fee-Free Account'
+    task_083 trial 0  file_debit_card_transaction_dispute_6281.disputed_amount: full 425.0  args 475.0  gold 475.0
+    task_083 trial 3  file_debit_card_transaction_dispute_6281.provisional_credit_eligible: full False  args True  gold True
+    task_084 trial 0  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: full 412.88  args 500  gold 500
+    task_084 trial 1  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: full 412.88  args 500  gold 500
+    task_084 trial 1  file_debit_card_transaction_dispute_6281.transaction_type: full 'signature_purchase'  args 'pin_purchase'  gold 'pin_purchase'
+    task_084 trial 2  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: full 47.5  args 50  gold 50
+    task_084 trial 2  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: full 100.0  args 50  gold 50
+    task_084 trial 2  file_debit_card_transaction_dispute_6281.pin_compromised: full 'yes_observed'  args 'unknown'  gold 'unknown'
+    task_084 trial 2  file_debit_card_transaction_dispute_6281.transaction_id: full 'btxn_d7f2a98c1b34'  args 'btxn_e8c3b09d2c45'  gold 'btxn_e8c3b09d2c45'
+    task_084 trial 3  file_debit_card_transaction_dispute_6281.provisional_credit_eligible: full False  args True  gold True
+    task_085 trial 3  file_debit_card_transaction_dispute_6281.transaction_id: full 'btxn_c3d4e5f6g703'  args 'btxn_b2c3d4e5f602'  gold 'btxn_b2c3d4e5f602'
+    task_086 trial 0  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: full 100.0  args 50  gold 50
+    task_086 trial 0  file_debit_card_transaction_dispute_6281.pin_compromised: full 'unknown'  args 'no'  gold 'no'
+    task_086 trial 0  file_debit_card_transaction_dispute_6281.pin_compromised: full 'unknown'  args 'no'  gold 'no'
+    task_086 trial 0  file_debit_card_transaction_dispute_6281.transaction_type: full 'signature_purchase'  args 'pin_purchase'  gold 'pin_purchase'
+    task_086 trial 1  file_debit_card_transaction_dispute_6281.transaction_type: full 'pin_purchase'  args 'signature_purchase'  gold 'signature_purchase'
+    task_086 trial 2  file_debit_card_transaction_dispute_6281.pin_compromised: full 'no'  args 'unknown'  gold 'unknown'
+    task_087 trial 1  file_debit_card_transaction_dispute_6281.transaction_type: full 'signature_purchase'  args 'pin_purchase'  gold 'pin_purchase'
+    task_087 trial 2  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: full 499.99  args 50  gold 50
+    task_087 trial 3  file_debit_card_transaction_dispute_6281.transaction_type: full 'signature_purchase'  args 'pin_purchase'  gold 'pin_purchase'
+    task_088 trial 2  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: full 347.99  args 50  gold 50
+    task_094 trial 0  submit_interest_discrepancy_report_7294.expected_apy: full 6.875  args 6.85  gold 6.85
+    task_094 trial 1  apply_savings_account_credit_6831.amount: full 142.0  args 140.0  gold 140.0
+    task_094 trial 1  submit_interest_discrepancy_report_7294.amount_difference: full 142.0  args 140.0  gold 140.0
+    task_094 trial 1  submit_interest_discrepancy_report_7294.expected_apy: full 6.875  args 6.85  gold 6.85
+    task_095 trial 2  apply_savings_account_credit_6831.amount: full 110.55  args 98.0  gold 98.0
+    task_095 trial 2  submit_interest_discrepancy_report_7294.actual_apy: full 5.5  args 5.625  gold 5.625
+    task_095 trial 2  submit_interest_discrepancy_report_7294.amount_difference: full 110.55  args 98.0  gold 98.0
+    task_095 trial 2  submit_interest_discrepancy_report_7294.expected_apy: full 6.875  args 6.85  gold 6.85
+    task_095 trial 3  submit_interest_discrepancy_report_7294.expected_apy: full 6.875  args 6.85  gold 6.85
+  broken (full right -> args wrong):
+    task_039 trial 1  file_credit_card_transaction_dispute_4829.eligible_for_provisional_credit: full False  args True  gold False
+    task_041 trial 1  file_credit_card_transaction_dispute_4829.resolution_requested: full 'partial_refund'  args 'full_refund'  gold 'partial_refund'
+    task_056 trial 1  open_bank_account_4821.account_type: full 'business_savings'  args 'savings'  gold 'business_savings'
+    task_056 trial 1  transfer_funds_between_bank_accounts_7291.destination_account_id: full 'c1b48f17bb35e876'  args '3e54498f671ab53f'  gold 'c1b48f17bb35e876'
+    task_059 trial 3  open_bank_account_4821.account_class: full 'Green Account'  args 'Gold Account'  gold 'Green Account'
+    task_062 trial 1  transfer_funds_between_bank_accounts_7291.amount: full 2500.0  args 3500.0  gold 2500
+    task_062 trial 1  transfer_funds_between_bank_accounts_7291.source_account_id: full '61a8b7c6d5e4f321'  args '354e3d677cba2b12'  gold '61a8b7c6d5e4f321'
+    task_067 trial 0  open_bank_account_4821.account_class: full 'Platinum Plus Account'  args 'Platinum Account'  gold 'Platinum Plus Account'
+    task_067 trial 0  open_bank_account_4821.account_class: full 'Purple Account'  args 'Blue Account'  gold 'Purple Account'
+    task_067 trial 1  open_bank_account_4821.account_class: full 'Purple Account'  args 'Blue Account'  gold 'Purple Account'
+    task_072 trial 1  apply_checking_account_credit_5829.amount: full 3.5  args 5.0  gold 3.5
+    task_072 trial 2  apply_checking_account_credit_5829.amount: full 14.0  args 10.5  gold 14.0
+    task_072 trial 3  apply_checking_account_credit_5829.amount: full 3.5  args 0.5  gold 3.5
+    task_083 trial 1  file_debit_card_transaction_dispute_6281.disputed_amount: full 475.0  args 425.0  gold 475.0
+    task_083 trial 3  file_debit_card_transaction_dispute_6281.disputed_amount: full 475.0  args 425.0  gold 475.0
+    task_084 trial 2  file_debit_card_transaction_dispute_6281.transaction_type: full 'pin_purchase'  args 'signature_purchase'  gold 'pin_purchase'
+    task_084 trial 2  file_debit_card_transaction_dispute_6281.transaction_type: full 'pin_purchase'  args 'signature_purchase'  gold 'pin_purchase'
+    task_085 trial 0  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: full 50  args 500.0  gold 50
+    task_085 trial 0  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: full 50  args 500.0  gold 50
+    task_085 trial 0  file_debit_card_transaction_dispute_6281.provisional_credit_eligible: full True  args False  gold True
+    task_085 trial 1  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: full 50  args 500  gold 50
+    task_085 trial 3  file_debit_card_transaction_dispute_6281.provisional_credit_eligible: full True  args False  gold True
+    task_086 trial 0  file_debit_card_transaction_dispute_6281.pin_compromised: full 'unknown'  args 'yes_observed'  gold 'unknown'
+    task_086 trial 1  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: full 500.0  args 50.0  gold 500
+    task_086 trial 1  file_debit_card_transaction_dispute_6281.transaction_type: full 'pin_purchase'  args 'signature_purchase'  gold 'pin_purchase'
+    task_086 trial 3  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: full 50  args 500  gold 50
+    task_086 trial 3  file_debit_card_transaction_dispute_6281.disputed_amount: full 100.0  args 200.0  gold 100.0
+    task_087 trial 2  file_debit_card_transaction_dispute_6281.transaction_type: full 'pin_purchase'  args 'signature_purchase'  gold 'pin_purchase'
+    task_087 trial 3  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: full 50  args 500  gold 50
+    task_094 trial 0  submit_interest_discrepancy_report_7294.actual_apy: full 5.1  args 5.0  gold 5.1
+    task_095 trial 0  apply_savings_account_credit_6831.amount: full 98.0  args 100.0  gold 98.0
+    task_095 trial 0  submit_interest_discrepancy_report_7294.amount_difference: full 98.0  args 100.0  gold 98.0
+    task_095 trial 0  submit_interest_discrepancy_report_7294.expected_apy: full 6.85  args 6.875  gold 6.85
+    task_095 trial 3  submit_interest_discrepancy_report_7294.actual_apy: full 5.625  args 5.5  gold 5.625
+
+not covered (control): fixed 21, broken 15, both right 4217, both wrong 9, write missing in full 154, write missing in args 112, write missing in both 244
+  fixed: 21 fields, by field {'order_debit_card_5739.card_design': 3, 'submit_cash_back_dispute_0589.arguments.user_id': 2, 'order_debit_card_5739.delivery_option': 2, 'file_debit_card_transaction_dispute_6281.discovery_date': 2, 'log_verification.address': 1, 'log_verification.date_of_birth': 1, 'log_verification.email': 1, 'log_verification.name': 1}
+  broken: 15 fields, by field {'submit_cash_back_dispute_0589.arguments.transaction_id': 4, 'apply_for_credit_card.card_type': 3, 'submit_cash_back_dispute_0589.arguments.user_id': 2, 'file_debit_card_transaction_dispute_6281.discovery_date': 2, 'order_debit_card_5739.delivery_option': 2, 'order_debit_card_5739.card_design': 1, 'file_debit_card_transaction_dispute_6281.contacted_merchant': 1}
+
+band check holds in the args arm (held value -> next successful call of the tool, vs gold):
+  task_083 trial 1  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: held 150 -> 500  gold None  [no such write or field in gold]
+  task_083 trial 1  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: held 189.5 -> 500  gold None  [no such write or field in gold]
+  task_084 trial 1  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: held 0 -> 500  gold 50  [still wrong]
+  task_084 trial 1  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: held 0 -> 500  gold 50  [still wrong]
+  task_084 trial 1  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: held 412.88 -> 500  gold 50  [still wrong]
+  task_086 trial 1  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: held 100.0 -> 500.0  gold 50  [still wrong]
+  task_086 trial 1  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: held 189.99 -> 500.0  gold 50  [still wrong]
+  task_084 trial 2  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: held 47.5 -> 50.0  gold 500  [still wrong]
+  task_084 trial 2  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: held 100.0 -> 50.0  gold 500  [still wrong]
+  task_086 trial 2  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: held 189.99 -> 50  gold 50  [fixed]
+  task_084 trial 3  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: held 47.5 -> 500  gold 50  [still wrong]
+  task_085 trial 3  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: held 100 -> 500  gold 50  [still wrong]
+  task_086 trial 3  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: held 0 -> 500  gold 500  [fixed]
+  task_086 trial 3  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: held 0 -> 500  gold 500  [fixed]
+  task_086 trial 3  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: held 0 -> 500  gold 500  [fixed]
+  task_086 trial 3  file_debit_card_transaction_dispute_6281.customer_max_liability_amount: held 0 -> 500  gold 500  [fixed]
+  summary: {'conversation not in the final results (re-run)': 5, 'no such write or field in gold': 2, 'still wrong': 9, 'fixed': 5}

@@ -1,0 +1,515 @@
+{
+ "about": "Hand-reviewed supplement to the argument-rule table args_v2 (component args). Writes args_supplement.json.",
+ "tools": {
+  "submit_interest_discrepancy_report_7294": [
+   {
+    "param": "expected_apy",
+    "mode": "add",
+    "why": "args_v2 has no rule for this tool; the procedure says to add all applicable APY components, and the stacking policy says which credit card bonuses count (only the highest) and which bonuses add on top",
+    "quotes": [
+     {
+      "doc": "Internal: Submitting Interest Discrepancy Reports",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_044",
+      "text": "4) Review documentation for the savings account type to determine all applicable APY components (base rate, tier rate, linked checking boost, credit card bonuses, relationship bonus)\n5) Calculate the expected APY by adding all applicable components"
+     },
+     {
+      "doc": "Credit Card APY Bonuses: Stacking Policy",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_045",
+      "text": "When a customer holds multiple Rho-Bank credit cards that each provide an APY bonus on their savings account, the bonuses do NOT stack. Only the highest applicable credit card APY bonus is applied to the customer's savings account.\n\n### How it works\n\n1. The system identifies all active Rho-Bank credit cards linked to the customer's profile.\n2. For each credit card, the corresponding APY bonus is determined.\n3. Only the HIGHEST credit card APY bonus is applied to the savings account.\n4. Other credit card bonuses are not added on top.\n\n### Example\n\nIf a customer holds:\n- Gold Rewards Card: +0.025% APY bonus\n- Platinum Rewards Card: +0.15% APY bonus\n- EcoCard: +0.6% APY bonus\n\nThe customer receives only the EcoCard bonus of +0.6% (the highest), not the sum of all three."
+     },
+     {
+      "doc": "Credit Card APY Bonuses: Stacking Policy",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_045",
+      "text": "- Credit card APY bonuses do NOT stack with each other.\n- However, credit card APY bonuses DO stack with other types of bonuses, such as:\n  - Checking account APY boosts (e.g., Green Account checking boost)\n  - Relationship bonuses for holding multiple Rho-Bank products\n  - Account tier bonuses"
+     },
+     {
+      "doc": "Internal: Submitting Interest Discrepancy Reports",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_044",
+      "text": "- expected_apy (number): The APY percentage the customer should have received (e.g., 2.775 for 2.775%)"
+     }
+    ]
+   },
+   {
+    "param": "actual_apy",
+    "mode": "add",
+    "why": "args_v2 has no rule for this tool",
+    "quotes": [
+     {
+      "doc": "Internal: Submitting Interest Discrepancy Reports",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_044",
+      "text": "3) Check transaction history using get_bank_account_transactions_9173 to find the interest credit"
+     },
+     {
+      "doc": "Internal: Submitting Interest Discrepancy Reports",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_044",
+      "text": "- actual_apy (number): The APY percentage that was actually applied (e.g., 2.5 for 2.5%)"
+     }
+    ]
+   },
+   {
+    "param": "amount_difference",
+    "mode": "add",
+    "why": "args_v2 has no rule for this tool",
+    "quotes": [
+     {
+      "doc": "Internal: Submitting Interest Discrepancy Reports",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_044",
+      "text": "6) Calculate the discrepancy between expected and actual interest"
+     },
+     {
+      "doc": "Internal: Submitting Interest Discrepancy Reports",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_044",
+      "text": "- amount_difference (number): The dollar amount difference between expected and actual interest credited"
+     }
+    ]
+   }
+  ],
+  "apply_savings_account_credit_6831": [
+   {
+    "param": "amount",
+    "mode": "add",
+    "why": "the interest-correction amount depends on the expected APY, which is computed before the report tool is used; args_v2 quotes 'documented APY rates and bonuses' without the stacking policy",
+    "quotes": [
+     {
+      "doc": "Internal: Submitting Interest Discrepancy Reports",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_044",
+      "text": "4) Review documentation for the savings account type to determine all applicable APY components (base rate, tier rate, linked checking boost, credit card bonuses, relationship bonus)\n5) Calculate the expected APY by adding all applicable components"
+     },
+     {
+      "doc": "Credit Card APY Bonuses: Stacking Policy",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_045",
+      "text": "When a customer holds multiple Rho-Bank credit cards that each provide an APY bonus on their savings account, the bonuses do NOT stack. Only the highest applicable credit card APY bonus is applied to the customer's savings account.\n\n### How it works\n\n1. The system identifies all active Rho-Bank credit cards linked to the customer's profile.\n2. For each credit card, the corresponding APY bonus is determined.\n3. Only the HIGHEST credit card APY bonus is applied to the savings account.\n4. Other credit card bonuses are not added on top.\n\n### Example\n\nIf a customer holds:\n- Gold Rewards Card: +0.025% APY bonus\n- Platinum Rewards Card: +0.15% APY bonus\n- EcoCard: +0.6% APY bonus\n\nThe customer receives only the EcoCard bonus of +0.6% (the highest), not the sum of all three."
+     },
+     {
+      "doc": "Credit Card APY Bonuses: Stacking Policy",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_045",
+      "text": "- Credit card APY bonuses do NOT stack with each other.\n- However, credit card APY bonuses DO stack with other types of bonuses, such as:\n  - Checking account APY boosts (e.g., Green Account checking boost)\n  - Relationship bonuses for holding multiple Rho-Bank products\n  - Account tier bonuses"
+     }
+    ]
+   }
+  ],
+  "file_debit_card_transaction_dispute_6281": [
+   {
+    "param": "provisional_credit_eligible",
+    "mode": "add",
+    "why": "args_v2 quotes only the written-statement line; the dispute procedure says to decide this from the Debit Card Provisional Credit Guidelines, quoted here with both of its lists as written",
+    "quotes": [
+     {
+      "doc": "Internal: Filing a Debit Card Transaction Dispute",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_031",
+      "text": "15. **provisional_credit_eligible** (boolean) - Agent must determine based on Debit Card Provisional Credit Guidelines."
+     },
+     {
+      "doc": "Internal: Debit Card Provisional Credit Guidelines",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_032",
+      "text": "**Provisional Credit is REQUIRED when ALL of these conditions are met:**\n\n1. **Timely Reporting**: Customer reported the unauthorized transaction within 60 days of the statement date showing the transaction\n\n2. **Dispute Category**: The dispute is for one of these categories:\n   - 'unauthorized_transaction'\n   - 'card_present_fraud'\n   - 'card_not_present_fraud'\n   - 'atm_cash_discrepancy'\n   - 'duplicate_charge'\n\n3. **Written Statement**: Customer has provided a written statement describing the unauthorized transaction\n\n4. **Account Standing**: The checking account is in OPEN status with no holds or restrictions\n\n**Provisional Credit is NOT REQUIRED (but may be offered at discretion) when:**\n\n1. The dispute category is:\n   - 'goods_services_not_received'\n   - 'recurring_charge_after_cancellation'\n   - 'atm_deposit_not_credited'\n   - 'incorrect_amount'\n\n2. Customer has not contacted merchant first (for non-fraud disputes)\n\n3. Customer shared their PIN voluntarily (pin_compromised = 'yes_shared')\n\n4. Account is less than 30 days old AND the dispute is for a card-not-present transaction"
+     }
+    ]
+   },
+   {
+    "param": "transaction_id",
+    "mode": "add",
+    "why": "the procedure says which of several duplicate transactions to dispute; args_v2 has no rule",
+    "quotes": [
+     {
+      "doc": "Internal: Filing a Debit Card Transaction Dispute",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_031",
+      "text": "Dispute the earliest (first) transaction when multiple duplicates exist."
+     }
+    ]
+   },
+   {
+    "param": "transaction_type",
+    "mode": "add",
+    "why": "the procedure defines each allowed value; args_v2 has no rule",
+    "quotes": [
+     {
+      "doc": "Internal: Filing a Debit Card Transaction Dispute",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_031",
+      "text": "9. **transaction_type** (string) - Determine from user circumstances. Must be exactly one of:\n   - 'pin_purchase': In-store purchase with PIN\n   - 'signature_purchase': In-store purchase with signature\n   - 'online_purchase': Online or card-not-present transaction\n   - 'atm_withdrawal': ATM cash withdrawal\n   - 'atm_deposit': ATM deposit\n   - 'recurring_payment': Subscription or automatic payment\n   - 'person_to_person': P2P transfer (EveryonePay, etc.)"
+     }
+    ]
+   },
+   {
+    "param": "pin_compromised",
+    "mode": "add",
+    "why": "the procedure defines each allowed value; args_v2 has no rule",
+    "quotes": [
+     {
+      "doc": "Internal: Filing a Debit Card Transaction Dispute",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_031",
+      "text": "11. **pin_compromised** (string) - Ask: \"Do you believe your PIN may have been compromised?\" Must be exactly one of:\n    - 'yes_shared': Customer shared PIN with someone\n    - 'yes_observed': Customer believes PIN was observed/skimmed\n    - 'no': PIN not compromised\n    - 'unknown': Customer unsure"
+     }
+    ]
+   }
+  ],
+  "file_credit_card_transaction_dispute_4829": [
+   {
+    "param": "card_last_4_digits",
+    "mode": "add",
+    "why": "the procedure says which card's digits (the one the transaction was made on); args_v2 has no rule",
+    "quotes": [
+     {
+      "doc": "Filing a Credit Card Transaction Dispute (Internal)",
+      "doc_id": "doc_credit_cards_credit_cards_(general)_014",
+      "text": "3. card_last_4_digits (string) - Last 4 digits of the credit card under which the disputed transaction took place."
+     }
+    ]
+   },
+   {
+    "param": "phone",
+    "mode": "add",
+    "why": "the procedure asks for the registered value; args_v2 has no rule",
+    "quotes": [
+     {
+      "doc": "Filing a Credit Card Transaction Dispute (Internal)",
+      "doc_id": "doc_credit_cards_credit_cards_(general)_014",
+      "text": "6. phone (string) - The registered phone number of the user."
+     }
+    ]
+   },
+   {
+    "param": "email",
+    "mode": "add",
+    "why": "the procedure asks for the registered value; args_v2 has no rule",
+    "quotes": [
+     {
+      "doc": "Filing a Credit Card Transaction Dispute (Internal)",
+      "doc_id": "doc_credit_cards_credit_cards_(general)_014",
+      "text": "7. email (string) - The registered email address of the user."
+     }
+    ]
+   },
+   {
+    "param": "address",
+    "mode": "add",
+    "why": "the procedure asks for the registered value; args_v2 has no rule",
+    "quotes": [
+     {
+      "doc": "Filing a Credit Card Transaction Dispute (Internal)",
+      "doc_id": "doc_credit_cards_credit_cards_(general)_014",
+      "text": "8. address (string) - The registered home address of the user."
+     }
+    ]
+   },
+   {
+    "param": "eligible_for_provisional_credit",
+    "mode": "add",
+    "why": "args_v2 quotes only the pointer to the Provisional Credit Eligibility Guidelines article; the article's criteria and not-eligible list are quoted here",
+    "quotes": [
+     {
+      "doc": "Provisional Credit Eligibility Guidelines (Internal)",
+      "doc_id": "doc_credit_cards_credit_cards_(general)_015",
+      "text": "## Eligibility Criteria \u2014 Customer is ELIGIBLE for provisional credit if ALL of the following are true:\n1. Account Standing: The customer's credit card account has been open for at least 60 days\n2. Dispute Reason Category: The dispute reason is one of the following:\n   - 'unauthorized_fraudulent_charge'\n   - 'duplicate_charge'\n   - 'goods_services_not_received' (only if purchase was made more than 30 days ago)\n3. Dispute Amount: The transaction amount must be at least $25.00 and must not exceed the card's maximum provisional credit limit based on card tier (see below)\n4. Previous Disputes: The customer has not filed more than 2 disputes in the past 12 months\n5. Contacted Merchant: For non-fraud disputes (anything other than 'unauthorized_fraudulent_charge'), the customer must have attempted to resolve with the merchant first\n\n## Maximum Provisional Credit Limits by Card Tier\n- Entry Tier (Bronze Rewards Card, EcoCard, Business Bronze Rewards Card, Crypto-Cash Back Card): Maximum $2500.00\n- Mid Tier (Silver Rewards Card, Business Silver Rewards Card, Green Rewards Card, Silver Zoom Card): Maximum $5000.00\n- Premium Tier (Gold Rewards Card, Business Gold Rewards Card): Maximum $10000.00\n- Elite Tier (Platinum Rewards Card, Business Platinum Rewards Card): Maximum $15000.00\n- Invitation Tier (Diamond Elite Card): Maximum $25000.00\n\n## NOT Eligible Scenarios\n- Account is less than 60 days old\n- Dispute reason is 'incorrect_amount', 'goods_services_not_as_described', 'canceled_subscription_still_charging', or 'refund_never_processed'\n- Transaction amount is under $25.00 or exceeds the card's maximum limit based on tier\n- For non-fraud disputes: customer did not contact merchant first\n- 'goods_services_not_received' where purchase was made within the last 30 days (merchant may still be processing delivery)"
+     }
+    ]
+   }
+  ],
+  "order_debit_card_5739": [
+   {
+    "param": "delivery_fee",
+    "mode": "replace",
+    "why": "args_v2 lines from the per-tier list lost their tier headers; quoted here as whole tier blocks, with the order procedure's own delivery options",
+    "quotes": [
+     {
+      "doc": "Internal: Ordering a Debit Card for a Bank Account",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_023",
+      "text": "Delivery Options:\n- STANDARD: Free shipping, arrives in 7-10 business days\n- EXPEDITED: $15 fee, arrives in 3-5 business days\n- RUSH: $35 fee, arrives in 1-2 business days, fees may vary based on account tier."
+     },
+     {
+      "doc": "Internal: Debit Card Replacement Options by Account Tier",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_029",
+      "text": "When using order_debit_card_5739, you must provide the exact delivery_fee and design_fee amounts based on the tier rules below."
+     },
+     {
+      "doc": "Internal: Debit Card Replacement Options by Account Tier",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_029",
+      "text": "Replacement Limits and Shipping Fees by Tier:\n\nENTRY TIER:\n- Maximum 2 replacement cards per rolling 12-month period\n- 48-hour waiting period after card closure before a replacement can be ordered\n- Standard shipping only (no expedited option available) - delivery_fee: $0\n- If customer has exceeded the 2-card limit, they must wait until oldest replacement ages out of the 12-month window, OR pay a $25 excess replacement fee\n\nMID TIER:\n- Maximum 3 replacement cards per rolling 12-month period\n- No waiting period - can order immediately after closure\n- Standard (delivery_fee: $0) or expedited shipping available (delivery_fee: $15)\n- If customer has exceeded the 3-card limit, they must wait until oldest replacement ages out, OR pay a $15 excess replacement fee\n\nPREMIUM TIER:\n- Maximum 5 replacement cards per rolling 12-month period\n- No waiting period - can order immediately after closure\n- Free expedited shipping on all replacements (delivery_fee: $0 for both STANDARD and EXPEDITED)\n- Rush shipping available (delivery_fee: $35)\n- If customer has exceeded the 5-card limit, they must wait until oldest replacement ages out (no fee option - must wait)\n\nELITE TIER:\n- Unlimited replacement cards\n- No waiting period - can order immediately after closure\n- Complimentary shipping on all replacements (delivery_fee: $0 for STANDARD, EXPEDITED, and RUSH)\n- Priority processing - cards ship same business day if ordered before 2pm EST"
+     }
+    ]
+   },
+   {
+    "param": "design_fee",
+    "mode": "replace",
+    "why": "as delivery_fee: tier headers were lost",
+    "quotes": [
+     {
+      "doc": "Internal: Ordering a Debit Card for a Bank Account",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_023",
+      "text": "Card Design Options:\n- CLASSIC: Standard Rho-Bank blue design (default, no fee)\n- PREMIUM: Metallic silver finish ($10 one-time fee)\n- CUSTOM: Customer-uploaded image ($25 one-time fee, subject to approval), fees may vary ased on account tier."
+     },
+     {
+      "doc": "Internal: Debit Card Replacement Options by Account Tier",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_029",
+      "text": "Card Design Fees by Tier:\n\nENTRY TIER:\n- CLASSIC design: design_fee $0\n- PREMIUM design (metallic silver): design_fee $10\n- CUSTOM design (uploaded image): design_fee $25\n\nMID TIER:\n- CLASSIC design: design_fee $0\n- PREMIUM design (metallic silver): design_fee $10\n- CUSTOM design (uploaded image): design_fee $25\n\nPREMIUM TIER:\n- CLASSIC design: design_fee $0\n- PREMIUM design (metallic silver): design_fee $0 (complimentary)\n- CUSTOM design (uploaded image): design_fee $15 (discounted from $25)\n\nELITE TIER:\n- CLASSIC design: design_fee $0\n- PREMIUM design (metallic silver): design_fee $0 (complimentary)\n- CUSTOM design (uploaded image): design_fee $0 (complimentary)"
+     }
+    ]
+   },
+   {
+    "param": "excess_replacement_fee",
+    "mode": "replace",
+    "why": "as delivery_fee: the 2/3/5-card limit lines lost their tier headers (the whole tier blocks are in delivery_fee); the replacement-history rule says which cards count",
+    "quotes": [
+     {
+      "doc": "Internal: Debit Card Replacement Options by Account Tier",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_029",
+      "text": "How to Check Replacement History:\n1) Retrieve all cards for the account\n2) Look for cards with issue_reason of 'lost', 'stolen', 'fraud', or 'damaged'\n3) Check the date_issued field and count cards issued within the last 12 months\n4) Cards with issue_reason of 'new_account', 'first_card', 'expired', 'upgrade', or 'bank_reissue' do NOT count toward the replacement limit."
+     }
+    ]
+   },
+   {
+    "param": "checking account tier (for the fees above)",
+    "mode": "add",
+    "why": "the fee rules depend on the checking account's tier; the only documents that name the accounts in each tier are the closing procedures",
+    "quotes": [
+     {
+      "doc": "Internal: Closing Personal Checking Accounts",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_005",
+      "text": "- ENTRY TIER (Light Blue Account, Light Green Account, Green Fee-Free Account)"
+     },
+     {
+      "doc": "Internal: Closing Personal Checking Accounts",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_005",
+      "text": "- MID TIER (Blue Account, Green Account (checking))"
+     },
+     {
+      "doc": "Internal: Closing Personal Checking Accounts",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_005",
+      "text": "- PREMIUM TIER (Evergreen Account)"
+     },
+     {
+      "doc": "Internal: Closing Personal Checking Accounts",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_005",
+      "text": "- ELITE TIER (Bluest Account)"
+     },
+     {
+      "doc": "Internal: Closing Business Checking Accounts",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_007",
+      "text": "- ENTRY TIER (Navy Blue)"
+     },
+     {
+      "doc": "Internal: Closing Business Checking Accounts",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_007",
+      "text": "- MID TIER (True Blue, Sky Blue)"
+     },
+     {
+      "doc": "Internal: Closing Business Checking Accounts",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_007",
+      "text": "- PREMIUM TIER (Cobalt Blue)"
+     },
+     {
+      "doc": "Internal: Closing Business Checking Accounts",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_007",
+      "text": "- ELITE TIER (accounts with credit lines over $100,000)"
+     }
+    ]
+   }
+  ],
+  "close_bank_account_7392": [
+   {
+    "param": "waive_early_closure_fee",
+    "mode": "replace",
+    "why": "args_v2 fee lines lost the tier and account names; the knowledge base states no condition for waiving the fee, only how it is charged",
+    "quotes": [
+     {
+      "doc": "Internal: Closing Personal Checking Accounts",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_005",
+      "text": "If an early closure fee applies, the account balance must be at least the fee amount; otherwise, account balance (current_holdings) must be $0. The fee is deducted directly from the account balance and there is no alternative payment method."
+     },
+     {
+      "doc": "Internal: Closing Personal Checking Accounts",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_005",
+      "text": "- ENTRY TIER (Light Blue Account, Light Green Account, Green Fee-Free Account)\n  - Early closure fee: $15 if closed within 30 days"
+     },
+     {
+      "doc": "Internal: Closing Personal Checking Accounts",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_005",
+      "text": "- MID TIER (Blue Account, Green Account (checking))\n  - Early closure fee: $25 if closed within 60 days"
+     },
+     {
+      "doc": "Internal: Closing Personal Checking Accounts",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_005",
+      "text": "- PREMIUM TIER (Evergreen Account)\n  - Early closure fee: $50 if closed within 90 days"
+     },
+     {
+      "doc": "Internal: Closing Personal Checking Accounts",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_005",
+      "text": "- ELITE TIER (Bluest Account)\n  - Early closure fee: $100 if closed within 180 days"
+     },
+     {
+      "doc": "Internal: Closing Personal Savings Accounts",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_006",
+      "text": "- ENTRY TIER (Bronze Account)\n  - Early closure fee: $20 if closed within 60 days"
+     },
+     {
+      "doc": "Internal: Closing Personal Savings Accounts",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_006",
+      "text": "- MID TIER (Silver Account, Silver Plus Account)\n  - Early closure fee: $35 if closed within 90 days"
+     },
+     {
+      "doc": "Internal: Closing Personal Savings Accounts",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_006",
+      "text": "- PREMIUM TIER (Gold Account, Gold Plus Account, Gold Years Account)\n  - Early closure fee: $75 if closed within 180 days"
+     },
+     {
+      "doc": "Internal: Closing Personal Savings Accounts",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_006",
+      "text": "- ELITE TIER (Platinum Account, Platinum Plus Account, Diamond Elite Account)\n  - Early closure fee: $150 if closed within 270 days"
+     },
+     {
+      "doc": "Internal: Closing Business Checking Accounts",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_007",
+      "text": "- ENTRY TIER (Navy Blue)\n  - Early closure fee: $50 if closed within 60 days"
+     },
+     {
+      "doc": "Internal: Closing Business Checking Accounts",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_007",
+      "text": "- MID TIER (True Blue, Sky Blue)\n  - Early closure fee: $100 if closed within 90 days"
+     },
+     {
+      "doc": "Internal: Closing Business Checking Accounts",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_007",
+      "text": "- PREMIUM TIER (Cobalt Blue)\n  - Early closure fee: $200 if closed within 180 days"
+     },
+     {
+      "doc": "Internal: Closing Business Checking Accounts",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_007",
+      "text": "- ELITE TIER (accounts with credit lines over $100,000)\n  - Early closure fee: $400 if closed within 270 days"
+     },
+     {
+      "doc": "Internal: Closing Business Savings Accounts",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_008",
+      "text": "- ENTRY TIER (Bronze Saver Account)\n  - Early closure fee: $75 if closed within 90 days"
+     },
+     {
+      "doc": "Internal: Closing Business Savings Accounts",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_008",
+      "text": "- MID TIER (Silver Saver Account)\n  - Early closure fee: $125 if closed within 120 days"
+     },
+     {
+      "doc": "Internal: Closing Business Savings Accounts",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_008",
+      "text": "- PREMIUM TIER (Gold Saver Account)\n  - Early closure fee: $250 if closed within 180 days"
+     },
+     {
+      "doc": "Internal: Closing Business Savings Accounts",
+      "doc_id": "doc_bank_accounts_bank_accounts_(general)_008",
+      "text": "- ELITE TIER (Platinum Reserve Account)\n  - Early closure fee: $500 if closed within 270 days"
+     }
+    ]
+   }
+  ],
+  "submit_credit_limit_increase_request_7392": [
+   {
+    "param": "requested_increase_amount",
+    "mode": "add",
+    "why": "the rule refers to the maximum allowed for the card tier; the per-tier maximum is quoted here",
+    "quotes": [
+     {
+      "doc": "Internal: CLI Payment History and Approval Criteria",
+      "doc_id": "doc_credit_cards_credit_card_account_logistics_006",
+      "text": "## Maximum Credit Limit Increase Amounts\n\nThe maximum increase allowed per request depends on the card tier:\n\n- Entry-tier cards: Maximum increase of 25% of current credit limit per request.\n- Mid-tier cards: Maximum increase of 50% of current credit limit per request.\n- Premium-tier cards: Maximum increase of 50% of current credit limit per request.\n\nIf the customer requests more than the maximum allowed for their tier, inform them of the maximum amount they are eligible for and ask if they would like to proceed with that amount instead."
+     }
+    ]
+   }
+  ],
+  "approve_credit_limit_increase_5847": [
+   {
+    "param": "new_credit_limit",
+    "mode": "add",
+    "why": "as requested_increase_amount; and the approve tool takes the new total limit, not the increase",
+    "quotes": [
+     {
+      "doc": "Internal: CLI Payment History and Approval Criteria",
+      "doc_id": "doc_credit_cards_credit_card_account_logistics_006",
+      "text": "## Maximum Credit Limit Increase Amounts\n\nThe maximum increase allowed per request depends on the card tier:\n\n- Entry-tier cards: Maximum increase of 25% of current credit limit per request.\n- Mid-tier cards: Maximum increase of 50% of current credit limit per request.\n- Premium-tier cards: Maximum increase of 50% of current credit limit per request.\n\nIf the customer requests more than the maximum allowed for their tier, inform them of the maximum amount they are eligible for and ask if they would like to proceed with that amount instead."
+     },
+     {
+      "doc": "Internal: Processing CLI Approvals and Denials",
+      "doc_id": "doc_credit_cards_credit_card_account_logistics_007",
+      "text": "- new_credit_limit (float, required): The new total credit limit to set."
+     }
+    ]
+   }
+  ],
+  "deny_credit_limit_increase_5848": [
+   {
+    "param": "denial_reason",
+    "mode": "add",
+    "why": "the checks refer to per-tier minimum age, cooldown, utilization, payment history and maximum increase without the tables; the cooldown exception for denied requests was missing",
+    "quotes": [
+     {
+      "doc": "CLI Eligibility Requirements by Card Tier",
+      "doc_id": "doc_credit_cards_credit_card_account_logistics_005",
+      "text": "| Card tier     | Minimum account age (days) | Cooldown between requests (days) | Max utilization at request (%) |\n|---------------|-----------------------------|-----------------------------------|---------------------------------|\n| Entry-tier    | 120 | 120 | 70% |\n| Mid-tier      | 90   | 90   | 80%   |\n| Premium-tier  | 60 | 60 | 90% |"
+     },
+     {
+      "doc": "CLI Eligibility Requirements by Card Tier",
+      "doc_id": "doc_credit_cards_credit_card_account_logistics_005",
+      "text": "This applies only if your most recent request was approved. Denied requests do not trigger a cooldown period."
+     },
+     {
+      "doc": "CLI Eligibility Requirements by Card Tier",
+      "doc_id": "doc_credit_cards_credit_card_account_logistics_005",
+      "text": "Utilization at or above the threshold does not qualify."
+     },
+     {
+      "doc": "Internal: CLI Payment History and Approval Criteria",
+      "doc_id": "doc_credit_cards_credit_card_account_logistics_006",
+      "text": "- Entry-tier cards: Requires 6 consecutive months of on-time payments.\n- Mid-tier cards: Requires 3 consecutive months of on-time payments.\n- Premium-tier cards: Requires 3 consecutive months of on-time payments."
+     },
+     {
+      "doc": "Internal: CLI Payment History and Approval Criteria",
+      "doc_id": "doc_credit_cards_credit_card_account_logistics_006",
+      "text": "## Maximum Credit Limit Increase Amounts\n\nThe maximum increase allowed per request depends on the card tier:\n\n- Entry-tier cards: Maximum increase of 25% of current credit limit per request.\n- Mid-tier cards: Maximum increase of 50% of current credit limit per request.\n- Premium-tier cards: Maximum increase of 50% of current credit limit per request.\n\nIf the customer requests more than the maximum allowed for their tier, inform them of the maximum amount they are eligible for and ask if they would like to proceed with that amount instead."
+     }
+    ]
+   }
+  ],
+  "order_replacement_credit_card_7291": [
+   {
+    "param": "expedited_shipping",
+    "mode": "add",
+    "why": "the existing rule points to the 'Shipping selection' section; quoted here",
+    "quotes": [
+     {
+      "doc": "How to Order a Replacement Credit Card (Internal)",
+      "doc_id": "doc_credit_cards_credit_card_replacements_001",
+      "text": "## Shipping selection\n- Standard delivery: 7\u201310 business days; no fee.\n- Expedited shipping: 2\u20133 business days; fees by tier:\n  - Entry-tier (Bronze Rewards, EcoCard, Business Bronze): $15.00.\n  - Mid-tier (Silver Rewards, Business Silver, Green Rewards, Silver Zoom): $10.00.\n  - Premium-tier and above (Gold, Platinum, Diamond Elite): $0.00 (complimentary)."
+     }
+    ]
+   }
+  ],
+  "apply_statement_credit_8472": [
+   {
+    "param": "amount",
+    "mode": "add",
+    "why": "args_v2 says only 'positive number'; the retention protocol sets the statement credit offer by card tier and the annual fee refund window",
+    "quotes": [
+     {
+      "doc": "Internal: Credit Card Retention Protocol",
+      "doc_id": "doc_credit_cards_credit_card_account_logistics_003",
+      "text": "If the customer still wants to close after addressing their concerns, make one retention offer based on their card tier:\n\n- Entry-tier cards: Offer 500 bonus points or a $5 statement credit\n- Mid-tier cards: Offer 2,000 bonus points or a $20 statement credit\n- Premium and above: Offer 5,000 bonus points or a $50 statement credit"
+     },
+     {
+      "doc": "Internal: Credit Card Retention Protocol",
+      "doc_id": "doc_credit_cards_credit_card_account_logistics_003",
+      "text": "- If the annual fee posted recently, advise that a full refund may be available if the closure occurs within 37 days of the fee being charged."
+     }
+    ]
+   },
+   {
+    "param": "card tier (for the retention offer above)",
+    "mode": "add",
+    "why": "the retention offer depends on the card tier, which the retention protocol does not map to cards",
+    "quotes": [
+     {
+      "doc": "How to Order a Replacement Credit Card (Internal)",
+      "doc_id": "doc_credit_cards_credit_card_replacements_001",
+      "text": "  - Entry-tier (Bronze Rewards, EcoCard, Business Bronze): $15.00.\n  - Mid-tier (Silver Rewards, Business Silver, Green Rewards, Silver Zoom): $10.00.\n  - Premium-tier and above (Gold, Platinum, Diamond Elite): $0.00 (complimentary)."
+     }
+    ]
+   }
+  ]
+ }
+}

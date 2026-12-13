@@ -1,0 +1,2067 @@
+{
+ "n_tasks": 67,
+ "n_trials": 4,
+ "n_cells_per_arm": 268,
+ "benchmark_tasks_total": 97,
+ "reward_basis": {
+  "[\"DB\"]": 61,
+  "[\"ACTION\"]": 6
+ },
+ "required_docs": {
+  "mean": 9.35820895522388,
+  "median": 9,
+  "min": 1,
+  "max": 25
+ },
+ "termination": {
+  "B": {
+   "user_stop": 335
+  },
+  "F": {
+   "user_stop": 268
+  },
+  "M": {
+   "user_stop": 268
+  },
+  "F+X+G": {
+   "user_stop": 268
+  },
+  "M+G": {
+   "user_stop": 268
+  },
+  "M+X": {
+   "user_stop": 268
+  },
+  "M+X+G": {
+   "user_stop": 268
+  },
+  "M+X+G+A": {
+   "user_stop": 268
+  }
+ },
+ "provenance": {
+  "B": {
+   "implementation": "llm_agent",
+   "git": "fc0055dc4e0a316c3f83133267fbd6faaa770992",
+   "agent_llm": "deepseek/deepseek-flash",
+   "user_llm": "openai/gpt-5.2",
+   "retrieval": "bm25_grep",
+   "n_sims": 335,
+   "dates": [
+    "2026-12-07",
+    "2026-12-08"
+   ]
+  },
+  "F": {
+   "implementation": "banking_harness",
+   "git": "16777683e4da9f321c96786e9da27da76707f31a",
+   "agent_llm": "deepseek/deepseek-flash",
+   "user_llm": "openai/gpt-5.2",
+   "retrieval": "bm25_grep",
+   "n_sims": 268,
+   "dates": [
+    "2026-12-12"
+   ]
+  },
+  "M": {
+   "implementation": "banking_step2_combined",
+   "git": "fc0055dc4e0a316c3f83133267fbd6faaa770992",
+   "agent_llm": "deepseek/deepseek-flash",
+   "user_llm": "openai/gpt-5.2",
+   "retrieval": "bm25_grep",
+   "n_sims": 268,
+   "dates": [
+    "2026-12-09"
+   ]
+  },
+  "F+X+G": {
+   "implementation": "banking_step2_combined",
+   "git": "fc0055dc4e0a316c3f83133267fbd6faaa770992",
+   "agent_llm": "deepseek/deepseek-flash",
+   "user_llm": "openai/gpt-5.2",
+   "retrieval": "bm25_grep",
+   "n_sims": 268,
+   "dates": [
+    "2026-12-09"
+   ]
+  },
+  "M+G": {
+   "implementation": "banking_step2_combined",
+   "git": "fc0055dc4e0a316c3f83133267fbd6faaa770992",
+   "agent_llm": "deepseek/deepseek-flash",
+   "user_llm": "openai/gpt-5.2",
+   "retrieval": "bm25_grep",
+   "n_sims": 268,
+   "dates": [
+    "2026-12-09"
+   ]
+  },
+  "M+X": {
+   "implementation": "banking_step2_combined",
+   "git": "fc0055dc4e0a316c3f83133267fbd6faaa770992",
+   "agent_llm": "deepseek/deepseek-flash",
+   "user_llm": "openai/gpt-5.2",
+   "retrieval": "bm25_grep",
+   "n_sims": 268,
+   "dates": [
+    "2026-12-09"
+   ]
+  },
+  "M+X+G": {
+   "implementation": "banking_step2_combined",
+   "git": "fc0055dc4e0a316c3f83133267fbd6faaa770992",
+   "agent_llm": "deepseek/deepseek-flash",
+   "user_llm": "openai/gpt-5.2",
+   "retrieval": "bm25_grep",
+   "n_sims": 268,
+   "dates": [
+    "2026-12-09"
+   ]
+  },
+  "M+X+G+A": {
+   "implementation": "banking_step2_combined",
+   "git": "fc0055dc4e0a316c3f83133267fbd6faaa770992",
+   "agent_llm": "deepseek/deepseek-flash",
+   "user_llm": "openai/gpt-5.2",
+   "retrieval": "bm25_grep",
+   "n_sims": 268,
+   "dates": [
+    "2026-12-09"
+   ]
+  }
+ },
+ "pass_k": {
+  "B": {
+   "1": 38.43283582089552,
+   "2": 25.12437810945274,
+   "3": 18.28358208955224,
+   "4": 13.432835820895523
+  },
+  "F": {
+   "1": 45.149253731343286,
+   "2": 32.33830845771144,
+   "3": 25.74626865671642,
+   "4": 20.8955223880597
+  },
+  "M": {
+   "1": 48.507462686567166,
+   "2": 36.318407960199,
+   "3": 30.970149253731343,
+   "4": 29.850746268656714
+  },
+  "F+X+G": {
+   "1": 42.16417910447761,
+   "2": 28.109452736318406,
+   "3": 21.641791044776117,
+   "4": 17.91044776119403
+  },
+  "M+G": {
+   "1": 48.88059701492538,
+   "2": 37.56218905472637,
+   "3": 30.223880597014922,
+   "4": 25.37313432835821
+  },
+  "M+X": {
+   "1": 51.11940298507462,
+   "2": 38.308457711442784,
+   "3": 30.970149253731343,
+   "4": 25.37313432835821
+  },
+  "M+X+G": {
+   "1": 48.507462686567166,
+   "2": 36.56716417910448,
+   "3": 30.223880597014922,
+   "4": 25.37313432835821
+  },
+  "M+X+G+A": {
+   "1": 44.40298507462687,
+   "2": 31.094527363184078,
+   "3": 25.0,
+   "4": 22.388059701492537
+  }
+ },
+ "pass_k_first_trials": {
+  "B": {
+   "1": 38.80597014925373,
+   "2": 28.35820895522388,
+   "3": 16.417910447761194,
+   "4": 13.432835820895523
+  },
+  "F": {
+   "1": 46.26865671641791,
+   "2": 29.850746268656714,
+   "3": 23.88059701492537,
+   "4": 20.8955223880597
+  },
+  "M": {
+   "1": 47.76119402985074,
+   "2": 37.3134328358209,
+   "3": 29.850746268656714,
+   "4": 29.850746268656714
+  },
+  "F+X+G": {
+   "1": 41.7910447761194,
+   "2": 26.865671641791046,
+   "3": 22.388059701492537,
+   "4": 17.91044776119403
+  },
+  "M+G": {
+   "1": 44.776119402985074,
+   "2": 38.80597014925373,
+   "3": 32.83582089552239,
+   "4": 25.37313432835821
+  },
+  "M+X": {
+   "1": 53.73134328358209,
+   "2": 40.298507462686565,
+   "3": 32.83582089552239,
+   "4": 25.37313432835821
+  },
+  "M+X+G": {
+   "1": 43.28358208955223,
+   "2": 34.32835820895522,
+   "3": 28.35820895522388,
+   "4": 25.37313432835821
+  },
+  "M+X+G+A": {
+   "1": 43.28358208955223,
+   "2": 26.865671641791046,
+   "3": 23.88059701492537,
+   "4": 22.388059701492537
+  }
+ },
+ "pass1_per_trial": {
+  "B": [
+   38.80597014925373,
+   41.791044776119406,
+   40.298507462686565,
+   32.83582089552239,
+   34.32835820895522
+  ],
+  "F": [
+   46.26865671641791,
+   44.776119402985074,
+   41.791044776119406,
+   47.76119402985075
+  ],
+  "M": [
+   47.76119402985075,
+   52.23880597014925,
+   40.298507462686565,
+   53.73134328358209
+  ],
+  "F+X+G": [
+   41.791044776119406,
+   38.80597014925373,
+   43.28358208955224,
+   44.776119402985074
+  ],
+  "M+G": [
+   44.776119402985074,
+   55.223880597014926,
+   49.25373134328358,
+   46.26865671641791
+  ],
+  "M+X": [
+   53.73134328358209,
+   56.71641791044776,
+   47.76119402985075,
+   46.26865671641791
+  ],
+  "M+X+G": [
+   43.28358208955224,
+   53.73134328358209,
+   47.76119402985075,
+   49.25373134328358
+  ],
+  "M+X+G+A": [
+   43.28358208955224,
+   44.776119402985074,
+   49.25373134328358,
+   40.298507462686565
+  ]
+ },
+ "official_5trial_pass_k": {
+  "1": 37.61194029850746,
+  "2": 24.029850746268654,
+  "3": 17.01492537313433,
+  "4": 12.835820895522387,
+  "5": 10.44776119402985
+ },
+ "comparisons": {
+  "M vs B | pass^1": {
+   "diff": 10.074626865671641,
+   "lo": 2.611940298507463,
+   "hi": 17.91044776119403,
+   "p": 0.01645,
+   "up": 24,
+   "down": 13
+  },
+  "F vs B | pass^1": {
+   "diff": 6.7164179104477615,
+   "lo": 0.746268656716418,
+   "hi": 13.059701492537313,
+   "p": 0.0497,
+   "up": 22,
+   "down": 12
+  },
+  "M vs F | pass^1": {
+   "diff": 3.3582089552238807,
+   "lo": -2.2388059701492535,
+   "hi": 8.955223880597014,
+   "p": 0.29865,
+   "up": 17,
+   "down": 10
+  },
+  "M+X+G vs B | pass^1": {
+   "diff": 10.074626865671641,
+   "lo": 2.2388059701492535,
+   "hi": 17.91044776119403,
+   "p": 0.01585,
+   "up": 25,
+   "down": 9
+  },
+  "M+X+G vs M | pass^1": {
+   "diff": 0.0,
+   "lo": -6.7164179104477615,
+   "hi": 6.7164179104477615,
+   "p": 1.0,
+   "up": 16,
+   "down": 18
+  },
+  "M+G vs M | pass^1": {
+   "diff": 0.373134328358209,
+   "lo": -5.223880597014926,
+   "hi": 5.970149253731344,
+   "p": 1.0,
+   "up": 14,
+   "down": 13
+  },
+  "M+X vs M | pass^1": {
+   "diff": 2.611940298507463,
+   "lo": -4.477611940298507,
+   "hi": 9.701492537313433,
+   "p": 0.54265,
+   "up": 16,
+   "down": 16
+  },
+  "F+X+G vs M+X+G | pass^1": {
+   "diff": -6.343283582089552,
+   "lo": -13.059701492537313,
+   "hi": 0.0,
+   "p": 0.0879,
+   "up": 15,
+   "down": 18
+  },
+  "M+G vs M+X+G | pass^1": {
+   "diff": 0.373134328358209,
+   "lo": -4.850746268656716,
+   "hi": 5.597014925373134,
+   "p": 1.0,
+   "up": 14,
+   "down": 15
+  },
+  "M+X vs M+X+G | pass^1": {
+   "diff": 2.611940298507463,
+   "lo": -3.7313432835820897,
+   "hi": 9.328358208955224,
+   "p": 0.5174,
+   "up": 16,
+   "down": 16
+  },
+  "M+X+G+A vs M+X+G | pass^1": {
+   "diff": -4.104477611940299,
+   "lo": -10.82089552238806,
+   "hi": 1.8656716417910448,
+   "p": 0.25895,
+   "up": 16,
+   "down": 17
+  },
+  "F+X+G vs F | pass^1": {
+   "diff": -2.985074626865672,
+   "lo": -10.074626865671641,
+   "hi": 3.7313432835820897,
+   "p": 0.46895,
+   "up": 16,
+   "down": 16
+  },
+  "F+X+G vs B | pass^1": {
+   "diff": 3.7313432835820897,
+   "lo": -4.104477611940299,
+   "hi": 11.194029850746269,
+   "p": 0.40535,
+   "up": 22,
+   "down": 15
+  },
+  "M+G vs B | pass^1": {
+   "diff": 10.447761194029852,
+   "lo": 2.985074626865672,
+   "hi": 17.91044776119403,
+   "p": 0.01075,
+   "up": 24,
+   "down": 8
+  },
+  "M+X vs B | pass^1": {
+   "diff": 12.686567164179104,
+   "lo": 5.597014925373134,
+   "hi": 19.776119402985074,
+   "p": 0.00105,
+   "up": 30,
+   "down": 9
+  },
+  "M+X+G+A vs B | pass^1": {
+   "diff": 5.970149253731344,
+   "lo": -2.611940298507463,
+   "hi": 14.552238805970148,
+   "p": 0.2131,
+   "up": 26,
+   "down": 13
+  },
+  "M+X+G+A vs M | pass^1": {
+   "diff": -4.104477611940299,
+   "lo": -10.447761194029852,
+   "hi": 1.8656716417910448,
+   "p": 0.2407,
+   "up": 12,
+   "down": 16
+  },
+  "M vs B | pass^4": {
+   "diff": 16.417910447761194,
+   "lo": 7.462686567164179,
+   "hi": 26.865671641791046,
+   "p": 0.003,
+   "up": 12,
+   "down": 1
+  },
+  "F vs B | pass^4": {
+   "diff": 7.462686567164179,
+   "lo": 0.0,
+   "hi": 16.417910447761194,
+   "p": 0.17845,
+   "up": 7,
+   "down": 2
+  },
+  "M vs F | pass^4": {
+   "diff": 8.955223880597014,
+   "lo": 0.0,
+   "hi": 19.402985074626866,
+   "p": 0.14205,
+   "up": 9,
+   "down": 3
+  },
+  "M+X+G vs B | pass^4": {
+   "diff": 11.940298507462687,
+   "lo": 1.492537313432836,
+   "hi": 22.388059701492537,
+   "p": 0.05845,
+   "up": 11,
+   "down": 3
+  },
+  "M+X+G vs M | pass^4": {
+   "diff": -4.477611940298507,
+   "lo": -14.925373134328359,
+   "hi": 5.970149253731344,
+   "p": 0.5789,
+   "up": 5,
+   "down": 8
+  },
+  "M+G vs M | pass^4": {
+   "diff": -4.477611940298507,
+   "lo": -13.432835820895523,
+   "hi": 4.477611940298507,
+   "p": 0.5069,
+   "up": 3,
+   "down": 6
+  },
+  "M+X vs M | pass^4": {
+   "diff": -4.477611940298507,
+   "lo": -16.417910447761194,
+   "hi": 7.462686567164179,
+   "p": 0.60555,
+   "up": 6,
+   "down": 9
+  },
+  "F+X+G vs M+X+G | pass^4": {
+   "diff": -7.462686567164179,
+   "lo": -19.402985074626866,
+   "hi": 2.985074626865672,
+   "p": 0.29825,
+   "up": 5,
+   "down": 10
+  },
+  "M+G vs M+X+G | pass^4": {
+   "diff": 0.0,
+   "lo": -10.447761194029852,
+   "hi": 10.447761194029852,
+   "p": 1.0,
+   "up": 7,
+   "down": 7
+  },
+  "M+X vs M+X+G | pass^4": {
+   "diff": 0.0,
+   "lo": -10.447761194029852,
+   "hi": 10.447761194029852,
+   "p": 1.0,
+   "up": 6,
+   "down": 6
+  },
+  "M+X+G+A vs M+X+G | pass^4": {
+   "diff": -2.985074626865672,
+   "lo": -13.432835820895523,
+   "hi": 7.462686567164179,
+   "p": 0.79225,
+   "up": 6,
+   "down": 8
+  },
+  "F+X+G vs F | pass^4": {
+   "diff": -2.985074626865672,
+   "lo": -11.940298507462687,
+   "hi": 4.477611940298507,
+   "p": 0.72115,
+   "up": 3,
+   "down": 5
+  },
+  "F+X+G vs B | pass^4": {
+   "diff": 4.477611940298507,
+   "lo": -4.477611940298507,
+   "hi": 13.432835820895523,
+   "p": 0.54375,
+   "up": 7,
+   "down": 4
+  },
+  "M+G vs B | pass^4": {
+   "diff": 11.940298507462687,
+   "lo": 2.985074626865672,
+   "hi": 22.388059701492537,
+   "p": 0.0369,
+   "up": 10,
+   "down": 2
+  },
+  "M+X vs B | pass^4": {
+   "diff": 11.940298507462687,
+   "lo": 2.985074626865672,
+   "hi": 22.388059701492537,
+   "p": 0.03775,
+   "up": 10,
+   "down": 2
+  },
+  "M+X+G+A vs B | pass^4": {
+   "diff": 8.955223880597014,
+   "lo": -1.492537313432836,
+   "hi": 19.402985074626866,
+   "p": 0.1782,
+   "up": 10,
+   "down": 4
+  },
+  "M+X+G+A vs M | pass^4": {
+   "diff": -7.462686567164179,
+   "lo": -16.417910447761194,
+   "hi": 1.492537313432836,
+   "p": 0.17505,
+   "up": 2,
+   "down": 7
+  }
+ },
+ "aa_baseline_pass1_split_diffs": [
+  3.731343283582089,
+  2.2388059701492535,
+  -5.223880597014925
+ ],
+ "event_logs": {
+  "B": {
+   "logged_conversations": 0,
+   "not_in_final_results": 0
+  },
+  "F": {
+   "logged_conversations": 15,
+   "not_in_final_results": 0
+  },
+  "M": {
+   "logged_conversations": 268,
+   "not_in_final_results": 0
+  },
+  "F+X+G": {
+   "logged_conversations": 275,
+   "not_in_final_results": 85
+  },
+  "M+G": {
+   "logged_conversations": 544,
+   "not_in_final_results": 273
+  },
+  "M+X": {
+   "logged_conversations": 530,
+   "not_in_final_results": 260
+  },
+  "M+X+G": {
+   "logged_conversations": 556,
+   "not_in_final_results": 286
+  },
+  "M+X+G+A": {
+   "logged_conversations": 562,
+   "not_in_final_results": 294
+  }
+ },
+ "delivery": {
+  "B": {
+   "delivered": 1933,
+   "required": 2508,
+   "coverage": 77.07336523125997,
+   "full_cov_convs": 95,
+   "failed_with_full_coverage": 44,
+   "failed": 165,
+   "success_given_full": 53.68421052631579,
+   "success_given_partial": 30.057803468208093,
+   "agreement_with_delivery_csv": 268
+  },
+  "F": {
+   "delivered": 1960,
+   "required": 2508,
+   "coverage": 78.14992025518342,
+   "full_cov_convs": 101,
+   "failed_with_full_coverage": 45,
+   "failed": 147,
+   "success_given_full": 55.445544554455445,
+   "success_given_partial": 38.92215568862275,
+   "agreement_with_delivery_csv": 268
+  },
+  "M": {
+   "delivered": 2301,
+   "required": 2508,
+   "coverage": 91.7464114832536,
+   "full_cov_convs": 161,
+   "failed_with_full_coverage": 70,
+   "failed": 138,
+   "success_given_full": 56.52173913043478,
+   "success_given_partial": 36.44859813084112,
+   "agreement_with_delivery_csv": 268
+  },
+  "F+X+G": {
+   "delivered": 2003,
+   "required": 2508,
+   "coverage": 79.86443381180223,
+   "full_cov_convs": 99,
+   "failed_with_full_coverage": 46,
+   "failed": 155,
+   "success_given_full": 53.535353535353536,
+   "success_given_partial": 35.50295857988166,
+   "agreement_with_delivery_csv": null
+  },
+  "M+G": {
+   "delivered": 2278,
+   "required": 2508,
+   "coverage": 90.82934609250398,
+   "full_cov_convs": 157,
+   "failed_with_full_coverage": 72,
+   "failed": 137,
+   "success_given_full": 54.140127388535035,
+   "success_given_partial": 41.44144144144144,
+   "agreement_with_delivery_csv": null
+  },
+  "M+X": {
+   "delivered": 2214,
+   "required": 2508,
+   "coverage": 88.27751196172248,
+   "full_cov_convs": 135,
+   "failed_with_full_coverage": 50,
+   "failed": 131,
+   "success_given_full": 62.96296296296296,
+   "success_given_partial": 39.097744360902254,
+   "agreement_with_delivery_csv": null
+  },
+  "M+X+G": {
+   "delivered": 2227,
+   "required": 2508,
+   "coverage": 88.79585326953747,
+   "full_cov_convs": 148,
+   "failed_with_full_coverage": 61,
+   "failed": 138,
+   "success_given_full": 58.78378378378378,
+   "success_given_partial": 35.833333333333336,
+   "agreement_with_delivery_csv": null
+  },
+  "M+X+G+A": {
+   "delivered": 2227,
+   "required": 2508,
+   "coverage": 88.79585326953747,
+   "full_cov_convs": 137,
+   "failed_with_full_coverage": 68,
+   "failed": 149,
+   "success_given_full": 50.36496350364963,
+   "success_given_partial": 38.16793893129771,
+   "agreement_with_delivery_csv": null
+  }
+ },
+ "coverage_differences": {
+  "M - F": {
+   "diff": 13.596491228070175,
+   "lo": 10.053859964093357,
+   "hi": 17.11111111111111,
+   "tasks_up": 46,
+   "tasks_down": 5
+  },
+  "M - B": {
+   "diff": 14.67304625199362,
+   "lo": 10.708469055374593,
+   "hi": 18.870192307692307,
+   "tasks_up": 47,
+   "tasks_down": 4
+  }
+ },
+ "mh_risk_difference_full_vs_partial": 19.58436069038394,
+ "buckets": {
+  "1-6": {
+   "n_tasks": 23,
+   "B": {
+    "success": 59.78260869565217,
+    "coverage": 86.93181818181819
+   },
+   "F": {
+    "success": 63.04347826086956,
+    "coverage": 88.63636363636364
+   },
+   "M": {
+    "success": 60.869565217391305,
+    "coverage": 95.45454545454545
+   },
+   "F+X+G": {
+    "success": 56.52173913043478,
+    "coverage": 88.35227272727273
+   },
+   "M+G": {
+    "success": 63.04347826086956,
+    "coverage": 93.18181818181819
+   },
+   "M+X": {
+    "success": 69.56521739130434,
+    "coverage": 92.32954545454545
+   },
+   "M+X+G": {
+    "success": 69.56521739130434,
+    "coverage": 93.4659090909091
+   },
+   "M+X+G+A": {
+    "success": 57.608695652173914,
+    "coverage": 91.19318181818181
+   },
+   "M-B": {
+    "diff": 1.0869565217391304,
+    "lo": -7.608695652173913,
+    "hi": 9.782608695652174,
+    "p": 1.0
+   },
+   "M-F": {
+    "diff": -2.1739130434782608,
+    "lo": -9.782608695652174,
+    "hi": 5.434782608695652,
+    "p": 0.79525
+   },
+   "F-B": {
+    "diff": 3.260869565217391,
+    "lo": -6.521739130434782,
+    "hi": 13.043478260869565,
+    "p": 0.66875
+   }
+  },
+  "7-10": {
+   "n_tasks": 19,
+   "B": {
+    "success": 31.57894736842105,
+    "coverage": 84.52380952380952
+   },
+   "F": {
+    "success": 32.89473684210526,
+    "coverage": 82.88690476190476
+   },
+   "M": {
+    "success": 31.57894736842105,
+    "coverage": 93.00595238095238
+   },
+   "F+X+G": {
+    "success": 28.94736842105263,
+    "coverage": 85.56547619047619
+   },
+   "M+G": {
+    "success": 31.57894736842105,
+    "coverage": 93.89880952380952
+   },
+   "M+X": {
+    "success": 38.1578947368421,
+    "coverage": 92.85714285714286
+   },
+   "M+X+G": {
+    "success": 32.89473684210526,
+    "coverage": 93.60119047619048
+   },
+   "M+X+G+A": {
+    "success": 25.0,
+    "coverage": 93.60119047619048
+   },
+   "M-B": {
+    "diff": 0.0,
+    "lo": -14.473684210526315,
+    "hi": 14.473684210526315,
+    "p": 1.0
+   },
+   "M-F": {
+    "diff": -1.3157894736842106,
+    "lo": -10.526315789473685,
+    "hi": 7.894736842105263,
+    "p": 1.0
+   },
+   "F-B": {
+    "diff": 1.3157894736842106,
+    "lo": -10.526315789473685,
+    "hi": 13.157894736842104,
+    "p": 1.0
+   }
+  },
+  "11+": {
+   "n_tasks": 25,
+   "B": {
+    "success": 24.0,
+    "coverage": 71.3611859838275
+   },
+   "F": {
+    "success": 38.0,
+    "coverage": 73.51752021563343
+   },
+   "M": {
+    "success": 50.0,
+    "coverage": 90.29649595687331
+   },
+   "F+X+G": {
+    "success": 39.0,
+    "coverage": 75.26954177897574
+   },
+   "M+G": {
+    "success": 49.0,
+    "coverage": 88.88140161725067
+   },
+   "M+X": {
+    "success": 44.0,
+    "coverage": 85.24258760107817
+   },
+   "M+X+G": {
+    "success": 41.0,
+    "coverage": 85.5121293800539
+   },
+   "M+X+G+A": {
+    "success": 47.0,
+    "coverage": 86.05121293800539
+   },
+   "M-B": {
+    "diff": 26.0,
+    "lo": 13.0,
+    "hi": 40.0,
+    "p": 0.00115
+   },
+   "M-F": {
+    "diff": 12.0,
+    "lo": 2.0,
+    "hi": 22.0,
+    "p": 0.0467
+   },
+   "F-B": {
+    "diff": 14.0,
+    "lo": 4.0,
+    "hi": 25.0,
+    "p": 0.0194
+   }
+  }
+ },
+ "buckets_excluding_hygiene_tasks": {
+  "1-6": {
+   "n_tasks": 22,
+   "B": 61.36363636363637,
+   "F": 62.5,
+   "M": 60.22727272727273,
+   "M-B": {
+    "diff": -1.1363636363636365,
+    "lo": -9.090909090909092,
+    "hi": 6.818181818181818,
+    "p": 1.0
+   },
+   "M-F": {
+    "diff": -2.272727272727273,
+    "lo": -10.227272727272727,
+    "hi": 5.681818181818182,
+    "p": 0.7974
+   },
+   "F-B": {
+    "diff": 1.1363636363636365,
+    "lo": -7.954545454545454,
+    "hi": 10.227272727272727,
+    "p": 1.0
+   }
+  },
+  "7-10": {
+   "n_tasks": 18,
+   "B": 33.333333333333336,
+   "F": 33.333333333333336,
+   "M": 30.555555555555557,
+   "M-B": {
+    "diff": -2.7777777777777777,
+    "lo": -18.055555555555557,
+    "hi": 11.11111111111111,
+    "p": 0.864
+   },
+   "M-F": {
+    "diff": -2.7777777777777777,
+    "lo": -11.11111111111111,
+    "hi": 5.555555555555555,
+    "p": 1.0
+   },
+   "F-B": {
+    "diff": 0.0,
+    "lo": -11.11111111111111,
+    "hi": 12.5,
+    "p": 1.0
+   }
+  },
+  "11+": {
+   "n_tasks": 22,
+   "B": 27.272727272727273,
+   "F": 38.63636363636363,
+   "M": 45.45454545454545,
+   "M-B": {
+    "diff": 18.181818181818183,
+    "lo": 6.818181818181818,
+    "hi": 29.545454545454547,
+    "p": 0.01015
+   },
+   "M-F": {
+    "diff": 6.818181818181818,
+    "lo": -2.272727272727273,
+    "hi": 15.909090909090908,
+    "p": 0.24585
+   },
+   "F-B": {
+    "diff": 11.363636363636363,
+    "lo": 2.272727272727273,
+    "hi": 21.59090909090909,
+    "p": 0.06145
+   }
+  }
+ },
+ "spearman_gain_vs_required_docs": {
+  "rho": 0.42025801710626787,
+  "p": 0.0003
+ },
+ "never_solved": {
+  "task_027": {
+   "required": 8,
+   "M_cov": [
+    8,
+    8,
+    6,
+    8
+   ],
+   "B_cov": [
+    5,
+    5,
+    6,
+    6
+   ]
+  },
+  "task_029": {
+   "required": 10,
+   "M_cov": [
+    7,
+    6,
+    10,
+    8
+   ],
+   "B_cov": [
+    6,
+    7,
+    6,
+    8
+   ]
+  },
+  "task_041": {
+   "required": 4,
+   "M_cov": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "B_cov": [
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  "task_046": {
+   "required": 3,
+   "M_cov": [
+    3,
+    2,
+    2,
+    2
+   ],
+   "B_cov": [
+    3,
+    2,
+    2,
+    3
+   ]
+  },
+  "task_053": {
+   "required": 9,
+   "M_cov": [
+    8,
+    9,
+    9,
+    9
+   ],
+   "B_cov": [
+    9,
+    9,
+    9,
+    9
+   ]
+  },
+  "task_083": {
+   "required": 7,
+   "M_cov": [
+    7,
+    7,
+    7,
+    7
+   ],
+   "B_cov": [
+    7,
+    7,
+    7,
+    7
+   ]
+  },
+  "task_084": {
+   "required": 10,
+   "M_cov": [
+    9,
+    10,
+    9,
+    9
+   ],
+   "B_cov": [
+    10,
+    9,
+    9,
+    9
+   ]
+  },
+  "task_085": {
+   "required": 7,
+   "M_cov": [
+    6,
+    7,
+    7,
+    7
+   ],
+   "B_cov": [
+    7,
+    7,
+    7,
+    7
+   ]
+  },
+  "task_086": {
+   "required": 14,
+   "M_cov": [
+    13,
+    14,
+    14,
+    14
+   ],
+   "B_cov": [
+    13,
+    14,
+    11,
+    14
+   ]
+  },
+  "task_092": {
+   "required": 12,
+   "M_cov": [
+    11,
+    11,
+    11,
+    11
+   ],
+   "B_cov": [
+    10,
+    9,
+    12,
+    10
+   ]
+  },
+  "task_097": {
+   "required": 25,
+   "M_cov": [
+    22,
+    21,
+    20,
+    20
+   ],
+   "B_cov": [
+    17,
+    17,
+    18,
+    17
+   ]
+  }
+ },
+ "never_solved_mean_coverage": {
+  "M": 90.59633027522936,
+  "B": 83.94495412844037
+ },
+ "failure_stages": {
+  "B": {
+   "conversations": {
+    "run on a different record": 32,
+    "action-graded task": 11,
+    "all required operations identical, final state differs": 19,
+    "never started": 28,
+    "unlocked, not run": 19,
+    "right record, a field differs": 55,
+    "only failed calls": 1
+   },
+   "failed": 165,
+   "operations": {
+    "run on a different record": 41,
+    "never started": 91,
+    "unlocked, not run": 47,
+    "right record, a field differs": 164,
+    "only failed calls": 1
+   },
+   "differing_fields": {
+    "eligible_for_provisional_credit": 48,
+    "customer_max_liability_amount": 25,
+    "reason": 17,
+    "amount": 16,
+    "amount_difference": 15,
+    "expected_apy": 15,
+    "summary": 9,
+    "card_design": 8,
+    "provisional_credit_eligible": 6,
+    "pin_compromised": 6,
+    "account_type": 6,
+    "transaction_type": 5,
+    "new_rewards_earned": 4,
+    "expedited_shipping": 4,
+    "delivery_option": 4,
+    "partial_refund_amount": 3,
+    "resolution_requested": 3,
+    "waive_early_closure_fee": 2,
+    "excess_replacement_fee": 2,
+    "discovery_date": 2,
+    "user_id": 1,
+    "destination_account_id": 1,
+    "shipping_address": 1
+   },
+   "identical_but_extra_writes": 9
+  },
+  "F": {
+   "conversations": {
+    "action-graded task": 8,
+    "run on a different record": 31,
+    "never started": 22,
+    "all required operations identical, final state differs": 18,
+    "right record, a field differs": 45,
+    "unlocked, not run": 21,
+    "only failed calls": 2
+   },
+   "failed": 147,
+   "operations": {
+    "run on a different record": 41,
+    "unlocked, not run": 44,
+    "never started": 76,
+    "right record, a field differs": 143,
+    "only failed calls": 2
+   },
+   "differing_fields": {
+    "eligible_for_provisional_credit": 44,
+    "amount": 18,
+    "customer_max_liability_amount": 16,
+    "amount_difference": 15,
+    "expected_apy": 15,
+    "summary": 9,
+    "provisional_credit_eligible": 8,
+    "transaction_type": 7,
+    "card_design": 6,
+    "account_type": 5,
+    "expedited_shipping": 4,
+    "delivery_option": 3,
+    "discovery_date": 3,
+    "pin_compromised": 3,
+    "excess_replacement_fee": 3,
+    "partial_refund_amount": 3,
+    "waive_early_closure_fee": 2,
+    "resolution_requested": 2,
+    "reason": 1,
+    "closure_reason": 1,
+    "destination_account_id": 1,
+    "dispute_category": 1,
+    "new_rewards_earned": 1
+   },
+   "identical_but_extra_writes": 11
+  },
+  "M": {
+   "conversations": {
+    "run on a different record": 14,
+    "never started": 26,
+    "all required operations identical, final state differs": 15,
+    "only failed calls": 3,
+    "right record, a field differs": 48,
+    "unlocked, not run": 23,
+    "action-graded task": 9
+   },
+   "failed": 138,
+   "operations": {
+    "run on a different record": 14,
+    "never started": 64,
+    "only failed calls": 4,
+    "right record, a field differs": 126,
+    "unlocked, not run": 40
+   },
+   "differing_fields": {
+    "eligible_for_provisional_credit": 32,
+    "customer_max_liability_amount": 20,
+    "amount": 17,
+    "amount_difference": 12,
+    "expected_apy": 12,
+    "card_design": 8,
+    "provisional_credit_eligible": 8,
+    "summary": 8,
+    "pin_compromised": 7,
+    "transaction_type": 5,
+    "partial_refund_amount": 4,
+    "resolution_requested": 4,
+    "expedited_shipping": 4,
+    "discovery_date": 4,
+    "account_type": 4,
+    "reason": 2,
+    "new_rewards_earned": 2,
+    "delivery_option": 2,
+    "excess_replacement_fee": 2,
+    "waive_early_closure_fee": 1,
+    "shipping_address": 1,
+    "destination_account_id": 1
+   },
+   "identical_but_extra_writes": 8
+  },
+  "F+X+G": {
+   "conversations": {
+    "action-graded task": 7,
+    "run on a different record": 31,
+    "never started": 34,
+    "all required operations identical, final state differs": 17,
+    "right record, a field differs": 44,
+    "unlocked, not run": 22
+   },
+   "failed": 155,
+   "operations": {
+    "run on a different record": 46,
+    "never started": 81,
+    "right record, a field differs": 140,
+    "unlocked, not run": 44,
+    "only failed calls": 1
+   },
+   "differing_fields": {
+    "eligible_for_provisional_credit": 42,
+    "customer_max_liability_amount": 29,
+    "amount": 18,
+    "amount_difference": 15,
+    "expected_apy": 15,
+    "pin_compromised": 9,
+    "summary": 8,
+    "provisional_credit_eligible": 7,
+    "transaction_type": 6,
+    "card_design": 5,
+    "delivery_option": 4,
+    "new_rewards_earned": 3,
+    "account_type": 3,
+    "expedited_shipping": 3,
+    "partial_refund_amount": 2,
+    "waive_early_closure_fee": 2,
+    "discovery_date": 2,
+    "excess_replacement_fee": 2,
+    "resolution_requested": 1,
+    "reason": 1
+   },
+   "identical_but_extra_writes": 8
+  },
+  "M+G": {
+   "conversations": {
+    "action-graded task": 11,
+    "all required operations identical, final state differs": 20,
+    "run on a different record": 9,
+    "never started": 31,
+    "only failed calls": 3,
+    "right record, a field differs": 38,
+    "unlocked, not run": 25
+   },
+   "failed": 137,
+   "operations": {
+    "run on a different record": 11,
+    "never started": 79,
+    "right record, a field differs": 147,
+    "only failed calls": 3,
+    "unlocked, not run": 41
+   },
+   "differing_fields": {
+    "eligible_for_provisional_credit": 36,
+    "customer_max_liability_amount": 31,
+    "amount": 14,
+    "amount_difference": 11,
+    "expected_apy": 8,
+    "summary": 8,
+    "card_action": 8,
+    "card_last_4_digits": 8,
+    "provisional_credit_eligible": 7,
+    "pin_compromised": 7,
+    "card_design": 6,
+    "transaction_type": 6,
+    "waive_early_closure_fee": 4,
+    "delivery_option": 4,
+    "expedited_shipping": 4,
+    "user_id": 3,
+    "new_rewards_earned": 3,
+    "actual_apy": 3,
+    "account_type": 3,
+    "discovery_date": 2,
+    "partial_refund_amount": 2,
+    "resolution_requested": 2,
+    "destination_account_id": 1,
+    "shipping_address": 1
+   },
+   "identical_but_extra_writes": 14
+  },
+  "M+X": {
+   "conversations": {
+    "never started": 25,
+    "all required operations identical, final state differs": 23,
+    "right record, a field differs": 45,
+    "unlocked, not run": 19,
+    "run on a different record": 9,
+    "action-graded task": 6,
+    "only failed calls": 4
+   },
+   "failed": 131,
+   "operations": {
+    "never started": 52,
+    "right record, a field differs": 157,
+    "unlocked, not run": 57,
+    "run on a different record": 13,
+    "only failed calls": 5
+   },
+   "differing_fields": {
+    "eligible_for_provisional_credit": 43,
+    "customer_max_liability_amount": 30,
+    "amount": 18,
+    "card_action": 16,
+    "amount_difference": 13,
+    "summary": 10,
+    "expected_apy": 9,
+    "provisional_credit_eligible": 7,
+    "pin_compromised": 7,
+    "user_id": 6,
+    "card_design": 5,
+    "reason": 4,
+    "actual_apy": 4,
+    "account_type": 4,
+    "delivery_option": 4,
+    "transaction_type": 4,
+    "discovery_date": 3,
+    "expedited_shipping": 3,
+    "new_rewards_earned": 2,
+    "waive_early_closure_fee": 2,
+    "contacted_merchant": 2,
+    "shipping_address": 1,
+    "destination_account_id": 1
+   },
+   "identical_but_extra_writes": 11
+  },
+  "M+X+G": {
+   "conversations": {
+    "action-graded task": 9,
+    "never started": 29,
+    "all required operations identical, final state differs": 18,
+    "right record, a field differs": 43,
+    "unlocked, not run": 25,
+    "run on a different record": 11,
+    "only failed calls": 3
+   },
+   "failed": 138,
+   "operations": {
+    "never started": 85,
+    "right record, a field differs": 147,
+    "only failed calls": 4,
+    "unlocked, not run": 44,
+    "run on a different record": 13
+   },
+   "differing_fields": {
+    "eligible_for_provisional_credit": 43,
+    "customer_max_liability_amount": 24,
+    "amount": 15,
+    "amount_difference": 13,
+    "expected_apy": 13,
+    "card_design": 10,
+    "summary": 8,
+    "pin_compromised": 7,
+    "transaction_type": 7,
+    "provisional_credit_eligible": 5,
+    "delivery_option": 4,
+    "excess_replacement_fee": 4,
+    "partial_refund_amount": 3,
+    "new_rewards_earned": 3,
+    "expedited_shipping": 3,
+    "discovery_date": 3,
+    "account_type": 3,
+    "resolution_requested": 2,
+    "waive_early_closure_fee": 2,
+    "destination_account_id": 2,
+    "source_account_id": 2,
+    "user_id": 2,
+    "shipping_address": 2,
+    "contacted_merchant": 1,
+    "actual_apy": 1
+   },
+   "identical_but_extra_writes": 9
+  },
+  "M+X+G+A": {
+   "conversations": {
+    "action-graded task": 13,
+    "run on a different record": 8,
+    "all required operations identical, final state differs": 29,
+    "right record, a field differs": 45,
+    "never started": 28,
+    "unlocked, not run": 23,
+    "only failed calls": 3
+   },
+   "failed": 149,
+   "operations": {
+    "run on a different record": 17,
+    "right record, a field differs": 147,
+    "never started": 83,
+    "unlocked, not run": 39,
+    "only failed calls": 3
+   },
+   "differing_fields": {
+    "eligible_for_provisional_credit": 42,
+    "customer_max_liability_amount": 31,
+    "amount": 16,
+    "amount_difference": 12,
+    "expected_apy": 10,
+    "summary": 9,
+    "provisional_credit_eligible": 7,
+    "transaction_type": 7,
+    "card_design": 6,
+    "waive_early_closure_fee": 5,
+    "expedited_shipping": 4,
+    "pin_compromised": 4,
+    "partial_refund_amount": 3,
+    "resolution_requested": 3,
+    "delivery_option": 3,
+    "account_type": 3,
+    "excess_replacement_fee": 2,
+    "actual_apy": 2,
+    "reason": 2,
+    "discovery_date": 2,
+    "new_rewards_earned": 1,
+    "user_id": 1,
+    "destination_account_id": 1,
+    "contacted_merchant": 1,
+    "disputed_amount": 1
+   },
+   "identical_but_extra_writes": 14
+  }
+ },
+ "failure_stage_differences": {
+  "F - M | never started": {
+   "diff": 12,
+   "lo": -26,
+   "hi": 54
+  },
+  "F - M | unlocked, not run": {
+   "diff": 4,
+   "lo": -23,
+   "hi": 34
+  },
+  "F - M | only failed calls": {
+   "diff": -2,
+   "lo": -7,
+   "hi": 4
+  },
+  "F - M | run on a different record": {
+   "diff": 27,
+   "lo": 10,
+   "hi": 47
+  },
+  "F - M | right record, a field differs": {
+   "diff": 17,
+   "lo": -7,
+   "hi": 47
+  },
+  "B - M | never started": {
+   "diff": 27,
+   "lo": -7,
+   "hi": 68
+  },
+  "B - M | unlocked, not run": {
+   "diff": 7,
+   "lo": -26,
+   "hi": 46
+  },
+  "B - M | only failed calls": {
+   "diff": -3,
+   "lo": -8,
+   "hi": 1
+  },
+  "B - M | run on a different record": {
+   "diff": 27,
+   "lo": 9,
+   "hi": 48
+  },
+  "B - M | right record, a field differs": {
+   "diff": 38,
+   "lo": 8,
+   "hi": 74
+  }
+ },
+ "official_string_comparison": {
+  "B": {
+   "action_checks": 2652,
+   "recorded_flags_not_reproduced": 0,
+   "identical_content_flagged_unmatched": 218,
+   "action_graded_failures_that_would_pass": 0
+  },
+  "F": {
+   "action_checks": 2652,
+   "recorded_flags_not_reproduced": 0,
+   "identical_content_flagged_unmatched": 308,
+   "action_graded_failures_that_would_pass": 0
+  },
+  "M": {
+   "action_checks": 2652,
+   "recorded_flags_not_reproduced": 0,
+   "identical_content_flagged_unmatched": 539,
+   "action_graded_failures_that_would_pass": 0
+  },
+  "F+X+G": {
+   "action_checks": 2652,
+   "recorded_flags_not_reproduced": 0,
+   "identical_content_flagged_unmatched": 507,
+   "action_graded_failures_that_would_pass": 0
+  },
+  "M+G": {
+   "action_checks": 2652,
+   "recorded_flags_not_reproduced": 0,
+   "identical_content_flagged_unmatched": 517,
+   "action_graded_failures_that_would_pass": 0
+  },
+  "M+X": {
+   "action_checks": 2652,
+   "recorded_flags_not_reproduced": 0,
+   "identical_content_flagged_unmatched": 746,
+   "action_graded_failures_that_would_pass": 0
+  },
+  "M+X+G": {
+   "action_checks": 2652,
+   "recorded_flags_not_reproduced": 0,
+   "identical_content_flagged_unmatched": 628,
+   "action_graded_failures_that_would_pass": 0
+  },
+  "M+X+G+A": {
+   "action_checks": 2652,
+   "recorded_flags_not_reproduced": 0,
+   "identical_content_flagged_unmatched": 606,
+   "action_graded_failures_that_would_pass": 0
+  }
+ },
+ "baseline_rescored_by_normalisation": {
+  "cells": 8,
+  "tasks": [
+   "task_059",
+   "task_060",
+   "task_062",
+   "task_067"
+  ],
+  "pass1_points": 2.985074626865672
+ },
+ "sensitivity_baseline_with_hygiene_rescoring": {
+  "M vs B_adj | pass^1": {
+   "diff": 7.08955223880597,
+   "lo": 0.373134328358209,
+   "hi": 14.17910447761194,
+   "p": 0.06485
+  },
+  "F vs B_adj | pass^1": {
+   "diff": 3.7313432835820897,
+   "lo": -2.2388059701492535,
+   "hi": 9.701492537313433,
+   "p": 0.27665
+  },
+  "B_adj pass^1": 41.417910447761194,
+  "M vs B_adj | pass^4": {
+   "diff": 14.925373134328359,
+   "lo": 5.970149253731344,
+   "hi": 25.37313432835821,
+   "p": 0.00515
+  },
+  "F vs B_adj | pass^4": {
+   "diff": 5.970149253731344,
+   "lo": -2.985074626865672,
+   "hi": 14.925373134328359,
+   "p": 0.34465
+  },
+  "B_adj pass^4": 14.925373134328357
+ },
+ "hygiene_tasks_success_cells": {
+  "B": 1,
+  "F": 8,
+  "M": 15,
+  "F+X+G": 9,
+  "M+G": 14,
+  "M+X": 11,
+  "M+X+G": 12,
+  "M+X+G+A": 13
+ },
+ "hygiene_events_final": {
+  "B": 0,
+  "F": 18,
+  "M": 19,
+  "F+X+G": 16,
+  "M+G": 18,
+  "M+X": 16,
+  "M+X+G": 16,
+  "M+X+G+A": 19
+ },
+ "reply_format": {
+  "B": {
+   "replies": 1588,
+   "json_pct": 7.052896725440806,
+   "markdown_pct": 21.095717884130984,
+   "convs_with_json": 60,
+   "success_with_json": 46.666666666666664,
+   "success_without_json": 36.05769230769231
+  },
+  "F": {
+   "replies": 1653,
+   "json_pct": 0.0,
+   "markdown_pct": 1.572897761645493,
+   "convs_with_json": 0,
+   "success_with_json": null,
+   "success_without_json": 45.149253731343286
+  },
+  "M": {
+   "replies": 1570,
+   "json_pct": 0.0,
+   "markdown_pct": 0.9554140127388535,
+   "convs_with_json": 0,
+   "success_with_json": null,
+   "success_without_json": 48.507462686567166
+  },
+  "F+X+G": {
+   "replies": 1541,
+   "json_pct": 0.0,
+   "markdown_pct": 2.206359506813757,
+   "convs_with_json": 0,
+   "success_with_json": null,
+   "success_without_json": 42.16417910447761
+  },
+  "M+G": {
+   "replies": 1530,
+   "json_pct": 0.0,
+   "markdown_pct": 1.5032679738562091,
+   "convs_with_json": 0,
+   "success_with_json": null,
+   "success_without_json": 48.88059701492537
+  },
+  "M+X": {
+   "replies": 1533,
+   "json_pct": 0.0,
+   "markdown_pct": 1.6307893020221786,
+   "convs_with_json": 0,
+   "success_with_json": null,
+   "success_without_json": 51.11940298507463
+  },
+  "M+X+G": {
+   "replies": 1515,
+   "json_pct": 0.0,
+   "markdown_pct": 2.31023102310231,
+   "convs_with_json": 0,
+   "success_with_json": null,
+   "success_without_json": 48.507462686567166
+  },
+  "M+X+G+A": {
+   "replies": 1504,
+   "json_pct": 0.0,
+   "markdown_pct": 2.726063829787234,
+   "convs_with_json": 0,
+   "success_with_json": null,
+   "success_without_json": 44.40298507462686
+  }
+ },
+ "task005_success_cells": {
+  "B": 4,
+  "F": 3,
+  "M": 3,
+  "F+X+G": 0,
+  "M+G": 0,
+  "M+X": 4,
+  "M+X+G": 0,
+  "M+X+G+A": 0
+ },
+ "gate_rejections_final_conversations": {
+  "M+X+G": {
+   "give_discoverable_user_tool: the same non-repeatable side effect appears more": 80,
+   "give_discoverable_user_tool: the same side effect was already confirmed succe": 27,
+   "transfer_to_human_agents: the same side effect was already confirmed succe": 5,
+   "call_discoverable_agent_tool: customer-specific data access requires a success": 5,
+   "call_discoverable_agent_tool: the requested agent-discoverable tool has not be": 5,
+   "change_user_email: customer-specific data access requires a success": 2,
+   "log_verification: verification was already logged successfully in ": 2,
+   "get_credit_card_accounts_by_user: customer-specific data access requires a success": 1,
+   "get_referrals_by_user: customer-specific data access requires a success": 1
+  },
+  "M+G": {
+   "give_discoverable_user_tool: the same non-repeatable side effect appears more": 55,
+   "give_discoverable_user_tool: the same side effect was already confirmed succe": 24,
+   "call_discoverable_agent_tool: customer-specific data access requires a success": 7,
+   "call_discoverable_agent_tool: the requested agent-discoverable tool has not be": 7,
+   "transfer_to_human_agents: the same side effect was already confirmed succe": 5,
+   "get_credit_card_accounts_by_user: customer-specific data access requires a success": 5,
+   "change_user_email: customer-specific data access requires a success": 3,
+   "get_referrals_by_user: customer-specific data access requires a success": 3,
+   "log_verification: verification was already logged successfully in ": 1
+  },
+  "F+X+G": {
+   "give_discoverable_user_tool: the same non-repeatable side effect appears more": 73,
+   "give_discoverable_user_tool: the same side effect was already confirmed succe": 25,
+   "get_credit_card_accounts_by_user: customer-specific data access requires a success": 4,
+   "call_discoverable_agent_tool: customer-specific data access requires a success": 4,
+   "call_discoverable_agent_tool: the requested agent-discoverable tool has not be": 3,
+   "transfer_to_human_agents: the same side effect was already confirmed succe": 3,
+   "change_user_email: customer-specific data access requires a success": 2,
+   "get_referrals_by_user: customer-specific data access requires a success": 1
+  },
+  "M+X+G+A": {
+   "give_discoverable_user_tool: the same non-repeatable side effect appears more": 79,
+   "give_discoverable_user_tool: the same side effect was already confirmed succe": 28,
+   "transfer_to_human_agents: the same side effect was already confirmed succe": 6,
+   "call_discoverable_agent_tool: customer-specific data access requires a success": 5,
+   "change_user_email: customer-specific data access requires a success": 3,
+   "get_credit_card_accounts_by_user: customer-specific data access requires a success": 3,
+   "call_discoverable_agent_tool: the requested agent-discoverable tool has not be": 3
+  }
+ },
+ "recall_bm25_only": {
+  "F": {
+   "recall_events": 0,
+   "bm25_only": 0
+  },
+  "M": {
+   "recall_events": 1293,
+   "bm25_only": 0
+  },
+  "F+X+G": {
+   "recall_events": 0,
+   "bm25_only": 0
+  },
+  "M+G": {
+   "recall_events": 1870,
+   "bm25_only": 107
+  },
+  "M+X": {
+   "recall_events": 1871,
+   "bm25_only": 109
+  },
+  "M+X+G": {
+   "recall_events": 1879,
+   "bm25_only": 103
+  },
+  "M+X+G+A": {
+   "recall_events": 1954,
+   "bm25_only": 126
+  }
+ },
+ "component_events_final": {
+  "F": {
+   "hygiene": 18
+  },
+  "M": {
+   "recall": 1293,
+   "internal:browse_product_documents": 1858,
+   "internal:read_product_documents": 695,
+   "internal:search_product_documents": 1295,
+   "hygiene": 19
+  },
+  "F+X+G": {
+   "gate_reject": 65,
+   "facts": 355,
+   "internal:update_decision_facts": 355,
+   "tool_args_json_error": 2,
+   "hygiene": 16
+  },
+  "M+G": {
+   "recall": 1267,
+   "gate_reject": 76,
+   "internal:browse_product_documents": 1722,
+   "internal:search_product_documents": 1022,
+   "internal:read_product_documents": 712,
+   "tool_args_json_error": 1,
+   "hygiene": 18,
+   "recall_embed_error": 70
+  },
+  "M+X": {
+   "recall": 1265,
+   "internal:browse_product_documents": 1314,
+   "internal:search_product_documents": 1061,
+   "internal:read_product_documents": 422,
+   "facts": 374,
+   "internal:update_decision_facts": 374,
+   "tool_args_json_error": 30,
+   "hygiene": 16,
+   "recall_embed_error": 74
+  },
+  "M+X+G": {
+   "recall": 1256,
+   "internal:browse_product_documents": 1119,
+   "internal:search_product_documents": 965,
+   "gate_reject": 70,
+   "internal:read_product_documents": 382,
+   "facts": 336,
+   "internal:update_decision_facts": 337,
+   "hygiene": 16,
+   "reply_unwrap": 2,
+   "tool_args_json_error": 9,
+   "recall_embed_error": 65
+  },
+  "M+X+G+A": {
+   "recall": 1236,
+   "internal:browse_product_documents": 1169,
+   "internal:search_product_documents": 888,
+   "facts": 324,
+   "internal:update_decision_facts": 324,
+   "internal:read_product_documents": 421,
+   "gate_reject": 71,
+   "args_note": 335,
+   "args_calc": 990,
+   "hygiene": 19,
+   "tool_args_json_error": 8,
+   "band_hold": 16,
+   "recall_embed_error": 68
+  }
+ },
+ "scoped_search": {
+  "queries": 848,
+  "tasks": 64,
+  "hybrid": 16.548024090997178,
+  "lexical": 16.778631079581412,
+  "hybrid_more": 66,
+  "hybrid_less": 80,
+  "ci": [
+   -0.6944932087157119,
+   0.18130746477203166
+  ]
+ },
+ "args_fields": {
+  "covered": [
+   47,
+   34,
+   1921,
+   119
+  ],
+  "control": [
+   21,
+   15,
+   4217,
+   9
+  ],
+  "band": "{'conversation not in the final results (re-run)': 5, 'no such write or field in gold': 2, 'still wrong': 9, 'fixed': 5}"
+ },
+ "retrieval_behaviour_per_conversation": {
+  "B": {
+   "KB_search": 10.492537313432836,
+   "grep": 4.630597014925373,
+   "assistant_turns": 24.09328358208955,
+   "unlock_discoverable_agent_tool": 3.0634328358208953
+  },
+  "F": {
+   "KB_search": 10.779850746268657,
+   "unlock_discoverable_agent_tool": 3.08955223880597,
+   "assistant_turns": 24.17910447761194,
+   "grep": 4.970149253731344
+  },
+  "M": {
+   "unlock_discoverable_agent_tool": 3.167910447761194,
+   "assistant_turns": 18.541044776119403,
+   "KB_search": 1.5746268656716418,
+   "grep": 3.425373134328358,
+   "recall_notes": 4.824626865671642,
+   "recalled_docs": 28.41044776119403,
+   "browse_product_documents": 6.932835820895522,
+   "read_product_documents": 2.593283582089552,
+   "search_product_documents": 4.832089552238806
+  },
+  "M+X+G": {
+   "KB_search": 2.2574626865671643,
+   "unlock_discoverable_agent_tool": 3.003731343283582,
+   "assistant_turns": 17.91417910447761,
+   "grep": 2.3208955223880596,
+   "recall_notes": 4.686567164179104,
+   "recalled_docs": 27.64179104477612,
+   "browse_product_documents": 4.175373134328358,
+   "search_product_documents": 3.6007462686567164,
+   "read_product_documents": 1.4253731343283582,
+   "update_decision_facts": 1.257462686567164
+  }
+ },
+ "debit_dispute_gold_liability": {
+  "gold_disputes": 13,
+  "tasks": [
+   "task_084",
+   "task_085",
+   "task_086",
+   "task_087",
+   "task_088"
+  ],
+  "tier_values": 12,
+  "equal_to_disputed_amount": 1
+ },
+ "debit_dispute_liability_vs_gold": {
+  "B": {
+   "calls_on_gold_transactions": 42,
+   "liability_equals_gold": 17,
+   "liability_equals_disputed_amount": 17,
+   "wrong_and_equal_to_disputed_amount": 17,
+   "wrong_values": {
+    "other": 17,
+    "tier": 8
+   },
+   "dispute_task_successes": 0,
+   "dispute_task_cells": 20
+  },
+  "F": {
+   "calls_on_gold_transactions": 42,
+   "liability_equals_gold": 26,
+   "liability_equals_disputed_amount": 11,
+   "wrong_and_equal_to_disputed_amount": 11,
+   "wrong_values": {
+    "other": 11,
+    "tier": 5
+   },
+   "dispute_task_successes": 1,
+   "dispute_task_cells": 20
+  },
+  "M": {
+   "calls_on_gold_transactions": 50,
+   "liability_equals_gold": 30,
+   "liability_equals_disputed_amount": 20,
+   "wrong_and_equal_to_disputed_amount": 17,
+   "wrong_values": {
+    "other": 17,
+    "tier": 3
+   },
+   "dispute_task_successes": 2,
+   "dispute_task_cells": 20
+  },
+  "F+X+G": {
+   "calls_on_gold_transactions": 49,
+   "liability_equals_gold": 20,
+   "liability_equals_disputed_amount": 27,
+   "wrong_and_equal_to_disputed_amount": 23,
+   "wrong_values": {
+    "other": 26,
+    "tier": 3
+   },
+   "dispute_task_successes": 2,
+   "dispute_task_cells": 20
+  },
+  "M+G": {
+   "calls_on_gold_transactions": 47,
+   "liability_equals_gold": 16,
+   "liability_equals_disputed_amount": 34,
+   "wrong_and_equal_to_disputed_amount": 30,
+   "wrong_values": {
+    "other": 30,
+    "tier": 1
+   },
+   "dispute_task_successes": 0,
+   "dispute_task_cells": 20
+  },
+  "M+X": {
+   "calls_on_gold_transactions": 46,
+   "liability_equals_gold": 16,
+   "liability_equals_disputed_amount": 28,
+   "wrong_and_equal_to_disputed_amount": 26,
+   "wrong_values": {
+    "other": 28,
+    "tier": 2
+   },
+   "dispute_task_successes": 1,
+   "dispute_task_cells": 20
+  },
+  "M+X+G": {
+   "calls_on_gold_transactions": 46,
+   "liability_equals_gold": 22,
+   "liability_equals_disputed_amount": 23,
+   "wrong_and_equal_to_disputed_amount": 19,
+   "wrong_values": {
+    "other": 20,
+    "tier": 4
+   },
+   "dispute_task_successes": 0,
+   "dispute_task_cells": 20
+  },
+  "M+X+G+A": {
+   "calls_on_gold_transactions": 49,
+   "liability_equals_gold": 18,
+   "liability_equals_disputed_amount": 0,
+   "wrong_and_equal_to_disputed_amount": 0,
+   "wrong_values": {
+    "tier": 31
+   },
+   "dispute_task_successes": 1,
+   "dispute_task_cells": 20
+  }
+ },
+ "debit_dispute_off_tier_reference": {
+  "B": {
+   "50.0": 3
+  },
+  "F": {
+   "50.0": 1,
+   "500.0": 1
+  },
+  "M": {
+   "412.88": 3
+  },
+  "F+X+G": {
+   "412.88": 4
+  },
+  "M+G": {
+   "412.88": 4
+  },
+  "M+X": {
+   "412.88": 2,
+   "50.0": 2
+  },
+  "M+X+G": {
+   "412.88": 4
+  },
+  "M+X+G+A": {
+   "500.0": 2,
+   "50.0": 2
+  }
+ },
+ "first_delivery_paths_proposed_harness": {
+  "recall": 440,
+  "agent-side navigation": 1353,
+  "official search": 508
+ }
+}

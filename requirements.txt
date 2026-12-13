@@ -1,0 +1,3 @@
+# τ²-bench v1.0.1 (commit fc0055d) is installed separately: see README.md
+rank-bm25==0.2.2
+numpy
