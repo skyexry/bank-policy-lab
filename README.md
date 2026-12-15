@@ -2,6 +2,15 @@
 
 Code, saved conversations and analysis for *Where Do the Gains Come From? Design and Ablation Study of a Retrieval Harness for Knowledge-Grounded Banking Agents*.
 
+### Benchmark and project components
+
+| Where it comes from | What it provides |
+| --- | --- |
+| Official τ²-bench | The baseline `LLMAgent`, banking tools, evaluator, and benchmark tasks |
+| `harness/` | The evaluated harness, including automatic recall, product navigation, formatting fixes, the decision-facts table, the call gate, and argument rules |
+| `paper/analysis/` | Scripts that reproduce the reported statistics and figure data from the archived runs |
+| `results/` | Saved conversations, benchmark scores, harness event logs, document-coverage counts, and search-replay results |
+
 | Goal | Start here | Expected output |
 |---|---|---|
 | Run the agents on the banking tasks and obtain new scores | [Rerun the experiments](#rerun-the-experiments) | New conversations and evaluator rewards in `runs/`. Live trials use paid model APIs. |
