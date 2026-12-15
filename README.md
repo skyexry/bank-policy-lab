@@ -129,17 +129,32 @@ The first command regenerates the summary JSON and five plot-data files. The sec
 
 - **Task success.** The analysis reads the evaluator rewards from each configuration's `results.json.xz` and pairs trials 0–3 by task. The official archive includes a fifth trial, which is excluded from the paired comparison. See `pass_k` in `paper/analysis/numbers.json`.
 - **Document delivery and failure analysis.** The script recovers deliveries from conversations and harness event logs and compares them with `results/delivery.csv`. The JSON fields `delivery`, `coverage_differences` and `failure_stages` give the coverage counts, paired intervals and failure table. Action comparisons decode nested JSON arguments. The archive retains messages, tool calls, returned values, seeds and rewards. Duplicate provider-response envelopes were removed to reduce its size.
-- **Full-domain baseline.** The repository includes the configuration and per-trial scores for all 97 tasks. To verify the reported 43.99% from those scores:
+### Reproduce the separate 97-task baseline
+
+This run used the official τ²-bench `LLMAgent` (B) with `bm25_grep` (BM25 search and `grep`). The agent solved 41, 45, and 42 of the 97 tasks across three trials, for 128 successes out of 291 conversations (43.99% single-trial success).
+
+The [run configuration](paper/analysis/full_domain_baseline/config.json), [conversation and grading archive](paper/analysis/full_domain_baseline/trajectories.jsonl.gz), and [per-trial scores](paper/analysis/full_domain_baseline/scores.csv) cover all 97 tasks. The compressed JSON Lines archive has one record per conversation with messages, tool calls and results, and evaluator details. Its trial indices start at 0, while the CSV trial numbers start at 1.
+
+To check the scores against the archived conversations and reproduce the reported rate offline:
 
 ```bash
 python3.12 - <<'PY'
 import csv
+import gzip
+import json
 from pathlib import Path
 
-with Path("paper/analysis/full_domain_baseline/scores.csv").open() as f:
-    rows = list(csv.DictReader(f))
-wins = sum(int(row["reward"]) for row in rows)
-print(f"{wins}/{len(rows)} = {wins / len(rows):.2%}")
+root = Path("paper/analysis/full_domain_baseline")
+with (root / "scores.csv").open() as f:
+    scores = {(row["task_id"], int(row["trial"]) - 1): int(row["reward"])
+              for row in csv.DictReader(f)}
+with gzip.open(root / "trajectories.jsonl.gz", "rt") as f:
+    runs = [json.loads(line) for line in f]
+archived_scores = {(run["task_id"], run["trial"]): run["reward_info"]["reward"]
+                   for run in runs}
+assert scores == archived_scores and len(runs) == len(scores) == 291
+wins = sum(scores.values())
+print(f"{wins}/{len(scores)} = {wins / len(scores):.2%}")
 PY
 ```
 
